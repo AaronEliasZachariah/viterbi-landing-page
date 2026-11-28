@@ -1,0 +1,36 @@
+@font-face {
+  font-family: Jakarta;
+  src: url("fonts/plus-jakarta-sans.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+:root {
+  color-scheme: dark;
+  --navy: #0d192e;
+  --panel: #152843;
+  --raised: #203957;
+  --white: #f4f8ff;
+  --muted: #b4c6df;
+  --blue: #9dc9ff;
+  --rule: #395270;
+  --grid: rgb(116 162 215 / 7%);
+  --sans: Jakarta, "Segoe UI", Arial, sans-serif;
+  --mono: "Cascadia Mono", Consolas, monospace;
+}
+* {box-sizing: border-box}
+html {scroll-behavior: smooth; scroll-padding-top: 1rem}
+body {margin: 0; background: var(--navy); color: var(--white); font: 500 16px/1.55 var(--sans); -webkit-font-smoothing: antialiased}
+a {color: inherit}
+button, select, input {font: inherit; color: inherit}
+button {cursor: pointer}
+img {display: block; max-width: 100%}
+h1, h2, h3, p, figure, blockquote {margin: 0}
+:focus-visible {outline: 3px solid var(--blue); outline-offset: 4px}
+[hidden] {display: none !important}
+.wrap {width: min(1376px, calc(100% - clamp(32px, 8vw, 140px))); margin-inline: auto}
+.brand {display: inline-flex; align-items: center; gap: 10px; font-weight: 740; font-size: 21px; letter-spacing: -.055em; text-decoration: none; white-space: nowrap}
+.brand img {border-radius: 7px}
+.skip {position: absolute; top: 6px; left: 12px; z-index: 5; transform: translateY(-160%); padding: 8px 14px; background: var(--white); color: var(--navy)}
+.skip:focus {transform: none}
+@media (prefers-reduced-motion: reduce) {html {scroll-behavior: auto}}

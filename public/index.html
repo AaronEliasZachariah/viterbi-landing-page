@@ -4,189 +4,166 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Viterbi Ink — Infinite canvas for Android notes and drawing</title>
-  <meta name="description" content="Sketch, take handwritten notes and mark up PDFs on an infinite Android canvas. Explore a ringed planet drawn in Viterbi Ink and download the editable studies.">
-  <meta name="theme-color" content="#111727">
+  <meta name="description" content="Draw, take handwritten notes and mark up PDFs on an infinite Android canvas.">
+  <meta name="theme-color" content="#0d192e">
   <link rel="canonical" href="https://viterbi.aeliasz.com/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Viterbi Ink — One canvas. Infinite detail.">
-  <meta property="og:description" content="An infinite canvas for handwritten notes, drawings and PDFs on Android. Explore the ink in Lantern Moon.">
+  <meta property="og:title" content="Viterbi Ink — Infinite canvas. Instant ink.">
+  <meta property="og:description" content="An infinite canvas for handwritten notes, drawings and PDFs on Android.">
   <meta property="og:url" content="https://viterbi.aeliasz.com/">
   <meta property="og:image" content="https://viterbi.aeliasz.com/media/ink-social.jpg">
   <meta property="og:image:alt" content="A ringed planet drawn in Viterbi Ink, shown on a tablet beside a stylus.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="media/app-icon.webp" type="image/webp">
   <link rel="preload" href="fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="theme.css">
   <link rel="stylesheet" href="notebook.css">
   <script defer src="showcase.js"></script>
 </head>
 <body>
   <a href="#main" class="skip">Skip to content</a>
-  <div class="cover" id="top">
-    <header class="mast wrap">
-      <a href="#top" class="brand" aria-label="Viterbi Ink home"><img src="media/app-icon.webp" width="35" height="35" alt="">Viterbi Ink</a>
-      <nav aria-label="Main navigation"><a href="#tools">Tools</a><a href="#gallery">Ink gallery</a><a href="#community">Reviews</a></nav>
-      <a class="mast-store" href="https://play.google.com/store/apps/details?id=com.viterbi">Get the app <span aria-hidden="true">↗</span></a>
-    </header>
-  </div>
+  <header class="mast wrap" id="top">
+    <a href="./" class="brand"><img src="media/app-icon.webp" width="34" height="34" alt="">Viterbi Ink</a>
+    <nav aria-label="Main navigation"><a href="#gallery">Gallery</a><a href="#community">Reviews</a></nav>
+    <a class="discord-link" href="https://discord.gg/mxqJMxgtPg" aria-label="Join the Discord community"><img src="media/discord.svg" width="22" height="22" alt=""><span>Join Discord</span></a>
+  </header>
   <main id="main">
-    <div class="cover">
-      <section class="hero wrap" aria-labelledby="hero-title">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-layout wrap">
         <div class="hero-copy">
-          <p class="platform"><span class="android-dot" aria-hidden="true"></span>Sketchbook for Android</p>
-          <h1 id="hero-title">One canvas.<br><em>Infinite detail.</em></h1>
-          <p class="hero-lede">Write by hand, sketch in layers and mark up PDFs. Zoom from a whole page of ideas down to a single stroke of your pen.</p>
+          <h1 id="hero-title">Infinite canvas.<br><span>Instant ink.</span></h1>
+          <p>Draw, take notes and mark up PDFs on Android.</p>
           <div class="hero-actions">
-            <a class="install" href="https://play.google.com/store/apps/details?id=com.viterbi"><img src="media/google-play.svg" width="20" height="22" alt="">Get it on Google Play</a>
-            <a class="watch" id="watch-film" href="media/lantern-descent.mp4"><span class="play-icon" aria-hidden="true"></span>Watch the zoom</a>
+            <a class="install" href="https://play.google.com/store/apps/details?id=com.viterbi"><img src="media/google-play.svg" width="21" height="23" alt="">Get it on Google Play</a>
+            <button type="button" id="motion-toggle" class="motion-toggle" aria-controls="editor-loop" aria-label="Play animation" hidden><span aria-hidden="true"></span></button>
           </div>
         </div>
-        <figure class="hero-art" id="canvas">
-          <img id="hero-image" src="media/lantern-orbit.webp" srcset="media/lantern-orbit-small.webp 720w, media/lantern-orbit.webp 1280w" sizes="(max-width: 760px) 110vw, 68vw" width="1280" height="720" fetchpriority="high" alt="A pale ringed planet with swirling bands of ink and a small blue ice moon on its right.">
-          <figcaption><span class="location-mark" aria-hidden="true"></span><span id="view-caption" aria-live="polite">Across the rings</span><span class="scale" id="view-scale">1×</span></figcaption>
-        </figure>
-      </section>
-      <div class="bookmark-strip wrap" aria-label="Lantern Moon artwork bookmarks">
-        <div class="strip-title"><span class="section-label">Explore the drawing</span><strong>Lantern Moon</strong></div>
-        <div class="stops" role="group" aria-label="Choose a saved view">
-          <a href="media/lantern-orbit.webp" data-stop="orbit" aria-current="true"><img src="media/thumbs/orbit.webp" width="58" height="38" alt=""><span>Orbit</span></a>
-          <a href="media/lantern-moon.webp" data-stop="moon"><img src="media/thumbs/moon.webp" width="58" height="38" alt=""><span>Ice moon</span></a>
-          <a href="media/lantern-basin.webp" data-stop="basin"><img src="media/thumbs/basin.webp" width="58" height="38" alt=""><span>Crater</span></a>
-          <a href="media/lantern-poppy.webp" data-stop="poppy"><img src="media/thumbs/poppy.webp" width="58" height="38" alt=""><span>Poppy</span></a>
-          <a href="media/lantern-dew.webp" data-stop="dew"><img src="media/thumbs/dew.webp" width="58" height="38" alt=""><span>Dew drop</span></a>
+        <div class="hero-screen">
+          <video id="editor-loop" autoplay muted loop playsinline preload="none" poster="media/ink-editor-poster.webp" data-src="media/ink-editor-loop.mp4" aria-label="An infinite zoom inside Viterbi Ink with the drawing tools visible"></video>
         </div>
-      </div>
-    </div>
-
-  <div class="paper">
-    <section id="tools" class="tools wrap" aria-labelledby="tools-title">
-      <div class="section-head">
-        <div><p class="section-label">Inside Viterbi Ink</p><h2 id="tools-title">Put your pen <em>to work.</em></h2></div>
-        <p>Spread a lecture across one canvas, trace over a sketch or write straight onto the reading.</p>
-      </div>
-      <div class="tool-layout">
-        <div class="tool-copy">
-          <div class="tool-tabs" hidden aria-label="Explore canvas tools" role="group">
-            <button type="button" data-tool="mapping" aria-pressed="true">Mind maps</button>
-            <button type="button" data-tool="pdf" aria-pressed="false">PDF markup</button>
-            <button type="button" data-tool="layers" aria-pressed="false">Drawing layers</button>
-            <button type="button" data-tool="colour" aria-pressed="false">Colour wheel</button>
-            <button type="button" data-tool="library" aria-pressed="false">Canvas library</button>
-          </div>
-          <noscript><p>Import PDFs, draw on separate layers and choose ink from the colour wheel. The canvas library keeps your notebooks together.</p></noscript><div class="tool-text" aria-live="polite"><h3 id="tool-title">Give each idea a branch.</h3>
-          <p id="tool-description">Start with a question, then branch into examples, diagrams and equations. Bookmark a detail to find it again at revision time.</p></div>
-          <div id="layer-switch" class="layer-switch" hidden role="group" aria-label="Choose the active layer"><button type="button" data-layer="ridge" aria-pressed="true">Ridgeline</button><button type="button" data-layer="sun" aria-pressed="false">Sunrise</button></div>
-          <a href="ink-lab.html" class="text-link lab-link">Try the editable ink demo <span aria-hidden="true">↗</span></a>
-        </div>
-        <figure class="tool-shot">
-          <img id="tool-image" src="media/mind-map-desk.webp" width="1440" height="900" loading="lazy" alt="A black tablet displays a handwritten linear algebra mind map, with a black S Pen beside it on pale graph paper.">
-          <figcaption><span id="tool-caption">Linear algebra · Handwritten mind map</span><a id="tool-full" href="media/mind-map.webp">Open screenshot <span aria-hidden="true">↗</span></a></figcaption>
-        </figure>
       </div>
     </section>
-  </div>
-  <section id="gallery" class="gallery" aria-labelledby="gallery-title">
-    <div class="wrap">
-      <div class="section-head">
-        <div><p class="section-label">Made in Viterbi Ink</p><h2 id="gallery-title">The ink <em>gallery.</em></h2></div>
-        <p>Take a drawing apart on your own canvas. Download a study, then choose <strong>Create → Open backup</strong> in Viterbi Ink.</p>
+    <section class="showcase wrap" id="gallery" aria-labelledby="gallery-title">
+      <div class="section-heading" id="tools"><h2 id="gallery-title">Inside Viterbi Ink</h2></div>
+      <div class="poster-grid">
+          <img src="media/listing/canvas-768.webp" srcset="media/listing/canvas-768.webp 768w, media/listing/canvas-1440.webp 1440w" sizes="(max-width: 650px) 94vw, 46vw" width="1440" height="900" loading="lazy" alt="Never run out of room. A web of handwritten ideas on a tablet, with a black S Pen alongside.">
+          <img src="media/listing/diagrams-768.webp" srcset="media/listing/diagrams-768.webp 768w, media/listing/diagrams-1440.webp 1440w" sizes="(max-width: 650px) 94vw, 46vw" width="1440" height="900" loading="lazy" alt="Think in diagrams. A research map in the editor links handwritten notes, papers and diagrams.">
+          <img src="media/listing/zoom-768.webp" srcset="media/listing/zoom-768.webp 768w, media/listing/zoom-1440.webp 1440w" sizes="(max-width: 650px) 94vw, 46vw" width="1440" height="900" loading="lazy" alt="Stay sharp at any zoom. A stylus points to a flower inside a circular window.">
+          <img src="media/listing/colour-768.webp" srcset="media/listing/colour-768.webp 768w, media/listing/colour-1440.webp 1440w" sizes="(max-width: 650px) 94vw, 46vw" width="1440" height="900" loading="lazy" alt="Every colour, precisely. The app’s colour wheel beside an iris drawing and a black stylus.">
       </div>
-      <div class="gallery-grid">
-        <article><img src="media/iris-study.webp" width="1120" height="630" loading="lazy" alt="A hand-drawn eye in graphite with touches of amber and green around the iris."><div class="gallery-meta">Graphite &amp; amber</div><h3>Iris in Graphite and Amber</h3><p>Follow a single fibre of the iris down to the grain of the pencil.</p><a href="drawings/iris.viterbi" download="Iris in Graphite and Amber.viterbi" aria-label="Download Iris in Graphite and Amber">Download drawing <span aria-hidden="true">↓</span></a></article>
-        <article><img src="media/field-study.webp" width="1120" height="630" loading="lazy" alt="Teal waveforms, field diagrams and handwritten optics equations in a notebook."><div class="gallery-meta">Physics notebook</div><h3>A Field in the Margin</h3><p>Trace a wave into the scattering diagram tucked in the margin.</p><a href="drawings/field-in-the-margin.viterbi" download="A Field in the Margin.viterbi" aria-label="Download A Field in the Margin">Download drawing <span aria-hidden="true">↓</span></a></article>
-        <article><img src="media/achilles-study.webp" width="1120" height="630" loading="lazy" alt="A red chalk figure seen from behind, with handwritten notes beside the calf."><div class="gallery-meta">Red chalk &amp; graphite</div><h3>The Achilles Study</h3><p>Travel from the outline of a calf to the fibres inside its tendon.</p><a href="drawings/achilles.viterbi" download="The Achilles Study.viterbi" aria-label="Download The Achilles Study">Download drawing <span aria-hidden="true">↓</span></a></article>
+      <div class="art-strip">
+        <img src="media/listing/cover-960.webp" width="960" height="469" loading="lazy" alt="Viterbi Ink on a tablet, with a ringed planet drawn beside its moon.">
+        <img src="media/iris-study.webp" width="1120" height="630" loading="lazy" alt="A graphite and amber drawing of a human eye.">
+        <img src="media/field-study.webp" width="1120" height="630" loading="lazy" alt="Handwritten optics notes and wave diagrams.">
+        <img src="media/achilles-study.webp" width="1120" height="630" loading="lazy" alt="A standing figure study in red chalk.">
       </div>
-      <a class="gallery-extra text-link" href="drawings/lantern-moon.viterbi" download="Lantern Moon.viterbi">Download Lantern Moon, the opening drawing <span aria-hidden="true">↓</span></a>
-    </div>
-  </section>
-  <section id="community" class="community wrap" aria-labelledby="reviews-title">
-  <div class="section-head">
-    <h2 id="reviews-title">From the <em>community.</em></h2>
-    <a class="text-link" href="https://discord.gg/mxqJMxgtPg">Join the Discord community <span aria-hidden="true">↗</span></a>
-  </div>
-  <div class="review-grid">
-    <figure class="review">
-      <span class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</span>
-      <blockquote>“The low latency, smooth writing and truly infinite canvas are just amazing.”</blockquote>
-      <figcaption>Puffin Parrot · <a href="https://play.google.com/store/apps/details?id=com.viterbi&amp;reviewId=785852bd-7535-4f62-939d-6ad8806d7996">Google Play</a></figcaption>
-    </figure>
-    <figure class="review">
-      <span class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</span>
-      <blockquote>“I have already created so many projects, and I love how much creative freedom this app gives me.”</blockquote>
-      <figcaption>Ariyan Hadi nia · <a href="https://play.google.com/store/apps/details?id=com.viterbi&amp;reviewId=956d3652-d39e-45de-a0e2-e513170edc8c">Google Play</a></figcaption>
-    </figure>
-    <figure class="review">
-      <span class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</span>
-      <blockquote>“I am very happy with this when using it for schoolwork and personal notes.”</blockquote>
-      <figcaption>Neel Joshi · <a href="https://play.google.com/store/apps/details?id=com.viterbi&amp;reviewId=6f7f61c7-3f5f-4762-9f57-1be6825b0c0d">Google Play</a></figcaption>
-    </figure>
-  </div>
-  <details class="review-more">
-    <summary>Read seven more Google Play reviews</summary>
-    <div class="review-grid">
-      <figure class="review">
-        <span class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</span>
-        <blockquote>“Best learning app for Android out there!”</blockquote>
-        <figcaption>Shubh_27 · <a href="https://play.google.com/store/apps/details?id=com.viterbi&amp;reviewId=f6a2ffef-7851-4503-ae3a-45999bee9c48">Google Play</a></figcaption>
-      </figure>
-      <figure class="review">
-        <span class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</span>
-        <blockquote>“Top-tier best canvas app on Play Store.”</blockquote>
-        <figcaption>Yabesh Dutta · <a href="https://play.google.com/store/apps/details?id=com.viterbi&amp;reviewId=7664103a-573e-440a-b85c-f985ce09c63a">Google Play</a></figcaption>
-      </figure>
-      <figure class="review">
-        <span class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</span>
-        <blockquote>“Excellent drawing canvas app! Provides a wide variety of features that other apps don’t, like the infinite zoom.”</blockquote>
-        <figcaption>Derek Huang · <a href="https://play.google.com/store/apps/details?id=com.viterbi&amp;reviewId=4a25796f-4c0d-4690-bac9-17063ce43bb8">Google Play</a></figcaption>
-      </figure>
-      <figure class="review">
-        <span class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</span>
-        <blockquote>“Exactly the infinite canvas capability I was looking for. Please add more core capabilities similar to the ‘Concepts’ app by TopHatch Inc.”</blockquote>
-        <figcaption>Mantavyam India · <a href="https://play.google.com/store/apps/details?id=com.viterbi&amp;reviewId=a91bb6e5-c671-4356-8170-b0165b8a919d">Google Play</a></figcaption>
-      </figure>
-      <figure class="review">
-        <span class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</span>
-        <blockquote>“Really smooth writing and infinite canvas. … Only one problem: it can max 200 pages. I hope it can be up to 1000 at least and I hope we can see outlines of chapters.”</blockquote>
-        <figcaption>Nodex Testis · <a href="https://play.google.com/store/apps/details?id=com.viterbi&amp;reviewId=f43a7007-f5f9-4201-8bb6-72db923af471">Google Play</a></figcaption>
-      </figure>
-      <figure class="review">
-        <span class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</span>
-        <blockquote>“God-mandated app.”</blockquote>
-        <figcaption>Lily cohen · <a href="https://play.google.com/store/apps/details?id=com.viterbi&amp;reviewId=561189f4-a8f0-453a-a790-d88adb688205">Google Play</a></figcaption>
-      </figure>
-      <figure class="review">
-        <span class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</span>
-        <blockquote>“A+”</blockquote>
-        <figcaption>William Xu · <a href="https://play.google.com/store/apps/details?id=com.viterbi&amp;reviewId=c7a85f61-1091-42fc-a1a5-0b5d720111d1">Google Play</a></figcaption>
-      </figure>
-    </div>
-  </details>
-  <details class="review-more">
-    <summary>From the Viterbi Ink Discord</summary>
-    <div class="review-grid">
-      <figure class="review"><blockquote>“I can stop paying for Concepts now.”</blockquote><figcaption>Lily Holmes fake PHD in comrades</figcaption></figure>
-      <figure class="review"><blockquote>“The zooming and panning are so smooth. Like no other app I’ve tried before.”</blockquote><figcaption>Raymond</figcaption></figure>
-      <figure class="review"><blockquote>“I’m already seeing a noticeable improvement in my learning, and this app has genuinely made a difference.”</blockquote><figcaption>shubham Pawar</figcaption></figure>
-      <figure class="review"><blockquote>“Your app looks absolutely amazing, and it’s exactly what I’ve been looking for!”</blockquote><figcaption>ByteStorm</figcaption></figure>
-      <figure class="review"><blockquote>“I just experienced the infinite zoom. Nice job, Aaron!”</blockquote><figcaption>robin el 1</figcaption></figure>
-      <figure class="review"><blockquote>“The app looks really cool. Very nice.”</blockquote><figcaption>StephanS</figcaption></figure>
-    </div>
-  </details>
-  <p class="review-note"><small>Some comments are excerpted. Spelling, capitalisation and punctuation have been lightly edited.</small></p>
-</section>
-  <section class="closing" id="creator" aria-labelledby="closing-title"><div class="wrap closing-inner">
-    <div><h2 id="closing-title">Start your <em>own canvas.</em></h2><p>Open a notebook on your Android phone or tablet and make the first mark.</p></div>
-    <a class="install" href="https://play.google.com/store/apps/details?id=com.viterbi"><img src="media/google-play.svg" width="20" height="22" alt="">Get it on Google Play</a>
-  </div></section>
+    </section>
+    <section class="community wrap" id="community" aria-labelledby="reviews-title">
+      <div class="section-heading">
+        <h2 id="reviews-title">Community reviews</h2>
+        <a class="discord-link" href="https://discord.gg/mxqJMxgtPg"><img src="media/discord.svg" width="22" height="22" alt="">Join the Discord community</a>
+      </div>
+      <section class="review-group" aria-labelledby="discord-title">
+        <h3 id="discord-title"><img src="media/discord.svg" width="24" height="24" alt="">Discord <span>(8)</span></h3>
+        <div class="review-grid">
+            <figure class="review-card">
+              <blockquote>“Your app looks absolutely amazing, and it’s exactly what I’ve been looking for!”</blockquote>
+              <figcaption>ByteStorm</figcaption>
+            </figure>
+            <figure class="review-card">
+              <blockquote>“I’m already seeing a noticeable improvement in my learning, and this app has genuinely made a difference.”</blockquote>
+              <figcaption>shubham Pawar</figcaption>
+            </figure>
+            <figure class="review-card">
+              <blockquote>“Finally a go-to learning app for my Samsung tablet.”</blockquote>
+              <figcaption>shubham Pawar</figcaption>
+            </figure>
+            <figure class="review-card">
+              <blockquote>“I also switched to the app fully. It’s great so far.”</blockquote>
+              <figcaption>robin el 1</figcaption>
+            </figure>
+            <figure class="review-card">
+              <blockquote>“I just experienced the infinite zoom. Nice job, Aaron!”</blockquote>
+              <figcaption>robin el 1</figcaption>
+            </figure>
+            <figure class="review-card">
+              <blockquote>“I can stop paying for Concepts now.”</blockquote>
+              <figcaption>Lily Holmes fake PHD in comrades</figcaption>
+            </figure>
+            <figure class="review-card">
+              <blockquote>“The app looks really cool. Very nice.”</blockquote>
+              <figcaption>StephanS</figcaption>
+            </figure>
+            <figure class="review-card">
+              <blockquote>“The zooming and panning are so smooth. Like no other app I’ve tried before.”</blockquote>
+              <figcaption>Raymond</figcaption>
+            </figure>
+        </div>
+      </section>
+      <section class="review-group" aria-labelledby="play-title">
+        <h3 id="play-title"><img src="media/google-play.svg" width="20" height="22" alt="">Google Play <span>(10)</span></h3>
+        <div class="review-grid">
+            <figure class="review-card">
+              <span class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</span>
+              <blockquote>“The low latency, smooth writing and truly infinite canvas are just amazing.”</blockquote>
+              <figcaption><a href="https://play.google.com/store/apps/details?id=com.viterbi&amp;reviewId=785852bd-7535-4f62-939d-6ad8806d7996" aria-label="Read the review by Puffin Parrot on Google Play">Puffin Parrot <span aria-hidden="true">↗</span></a></figcaption>
+            </figure>
+            <figure class="review-card">
+              <span class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</span>
+              <blockquote>“I have already created so many projects, and I love how much creative freedom this app gives me.”</blockquote>
+              <figcaption><a href="https://play.google.com/store/apps/details?id=com.viterbi&amp;reviewId=956d3652-d39e-45de-a0e2-e513170edc8c" aria-label="Read the review by Ariyan Hadi nia on Google Play">Ariyan Hadi nia <span aria-hidden="true">↗</span></a></figcaption>
+            </figure>
+            <figure class="review-card">
+              <span class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</span>
+              <blockquote>“I am very happy with this when using it for schoolwork and personal notes.”</blockquote>
+              <figcaption><a href="https://play.google.com/store/apps/details?id=com.viterbi&amp;reviewId=6f7f61c7-3f5f-4762-9f57-1be6825b0c0d" aria-label="Read the review by Neel Joshi on Google Play">Neel Joshi <span aria-hidden="true">↗</span></a></figcaption>
+            </figure>
+            <figure class="review-card">
+              <span class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</span>
+              <blockquote>“Best learning app for Android out there!”</blockquote>
+              <figcaption><a href="https://play.google.com/store/apps/details?id=com.viterbi&amp;reviewId=f6a2ffef-7851-4503-ae3a-45999bee9c48" aria-label="Read the review by Shubh_27 on Google Play">Shubh_27 <span aria-hidden="true">↗</span></a></figcaption>
+            </figure>
+            <figure class="review-card">
+              <span class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</span>
+              <blockquote>“Top-tier best canvas app on Play Store.”</blockquote>
+              <figcaption><a href="https://play.google.com/store/apps/details?id=com.viterbi&amp;reviewId=7664103a-573e-440a-b85c-f985ce09c63a" aria-label="Read the review by Yabesh Dutta on Google Play">Yabesh Dutta <span aria-hidden="true">↗</span></a></figcaption>
+            </figure>
+            <figure class="review-card">
+              <span class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</span>
+              <blockquote>“Excellent drawing canvas app! Provides a wide variety of features that other apps don’t, like the infinite zoom.”</blockquote>
+              <figcaption><a href="https://play.google.com/store/apps/details?id=com.viterbi&amp;reviewId=4a25796f-4c0d-4690-bac9-17063ce43bb8" aria-label="Read the review by Derek Huang on Google Play">Derek Huang <span aria-hidden="true">↗</span></a></figcaption>
+            </figure>
+            <figure class="review-card">
+              <span class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</span>
+              <blockquote>“Exactly the infinite canvas capability I was looking for. Please add more core capabilities similar to the ‘Concepts’ app by TopHatch Inc.”</blockquote>
+              <figcaption><a href="https://play.google.com/store/apps/details?id=com.viterbi&amp;reviewId=a91bb6e5-c671-4356-8170-b0165b8a919d" aria-label="Read the review by Mantavyam India on Google Play">Mantavyam India <span aria-hidden="true">↗</span></a></figcaption>
+            </figure>
+            <figure class="review-card">
+              <span class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</span>
+              <blockquote>“Really smooth writing and infinite canvas. … Only one problem: it can max 200 pages. I hope it can be up to 1000 at least and I hope we can see outlines of chapters.”</blockquote>
+              <figcaption><a href="https://play.google.com/store/apps/details?id=com.viterbi&amp;reviewId=f43a7007-f5f9-4201-8bb6-72db923af471" aria-label="Read the review by Nodex Testis on Google Play">Nodex Testis <span aria-hidden="true">↗</span></a></figcaption>
+            </figure>
+            <figure class="review-card">
+              <span class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</span>
+              <blockquote>“God-mandated app.”</blockquote>
+              <figcaption><a href="https://play.google.com/store/apps/details?id=com.viterbi&amp;reviewId=561189f4-a8f0-453a-a790-d88adb688205" aria-label="Read the review by Lily cohen on Google Play">Lily cohen <span aria-hidden="true">↗</span></a></figcaption>
+            </figure>
+            <figure class="review-card">
+              <span class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</span>
+              <blockquote>“A+”</blockquote>
+              <figcaption><a href="https://play.google.com/store/apps/details?id=com.viterbi&amp;reviewId=c7a85f61-1091-42fc-a1a5-0b5d720111d1" aria-label="Read the review by William Xu on Google Play">William Xu <span aria-hidden="true">↗</span></a></figcaption>
+            </figure>
+        </div>
+      </section>
+      <p class="review-note">Excerpts lightly edited for spelling and punctuation.</p>
+    </section>
   </main>
-  <footer class="footer"><div class="wrap footer-inner">
-    <a href="#top" class="brand"><img src="media/app-icon.webp" width="28" height="28" alt="">Viterbi Ink</a>
-    <span>Built by <a href="https://eliascorp.org/projects/viterbi/">Aaron Elias Zachariah</a></span>
-    <a href="mailto:contact@aeliasz.com">Contact</a><a href="privacy">Privacy policy</a>
-  </div></footer>
-  <dialog id="film" aria-labelledby="film-title">
-    <div class="film-heading"><h2 id="film-title">Lantern Moon</h2><button type="button" id="close-film" autofocus>Close <span aria-hidden="true">×</span></button></div>
-    <video controls playsinline preload="none" poster="media/lantern-orbit.webp" aria-label="Lantern Moon continuous zoom, silent film"></video>
-    <p>31 seconds · One continuous zoom from a ringed planet to its reflection in a dew drop. Silent film.</p>
-  </dialog>
+  <footer class="footer wrap" id="creator">
+    <a class="brand" href="#top"><img src="media/app-icon.webp" width="27" height="27" alt="">Viterbi Ink</a>
+    <a href="https://eliascorp.org/projects/viterbi/">Aaron Elias Zachariah</a>
+    <a href="ink-lab.html">Ink demo</a>
+    <a href="mailto:contact@aeliasz.com">Contact</a>
+    <a href="privacy">Privacy policy</a>
+  </footer>
 </body>
 </html>
