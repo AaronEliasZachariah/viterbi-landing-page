@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Alpine field notes — Viterbi Ink demo</title>
+  <link rel="icon" href="media/app-icon.webp">
+  <link rel="stylesheet" href="notebook.css">
+  <link rel="stylesheet" href="ink-lab.css">
+  <script src="notebook.js" defer></script>
+</head>
+<body class="lab-page">
+  <header class="wrap lab-head"><a class="brand" href="./"><img src="media/app-icon.webp" alt="" width="32" height="32">Viterbi Ink</a><a class="text-link" href="./#tools">← Back to tools</a></header>
+  <main class="wrap lab-content"><p class="section-label">Editable ink demo</p><h1>Alpine field notes</h1><p>Choose a stroke, change its colour and zoom in to see the line.</p>
+    <figure class="study">
+        <svg id="artboard" tabindex="0" viewBox="0 0 660 445" role="img" aria-labelledby="study-title study-description">
+          <title id="study-title">Alpine field notes</title>
+          <desc id="study-description">An interactive ink drawing of an alpine ridge under a warm sun with a meltwater stream. Use the controls below to zoom and recolour a mark.</desc>
+          <defs><pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".7" fill="#bcbeb4"/></pattern></defs>
+          <rect width="660" height="445" fill="url(#dots)"/>
+          <g id="camera">
+            <use href="media/alpine-study.svg#guides"/>
+            <use data-mark="sun" class="mark" href="media/alpine-study.svg#sun" style="color:#df7950"/>
+            <use data-mark="ridge" class="mark" href="media/alpine-study.svg#ridge" style="color:#334770"/>
+            <use data-mark="stream" class="mark" href="media/alpine-study.svg#stream" style="color:#576dc4"/>
+            <use href="media/alpine-study.svg#notes" pointer-events="none"/>
+          </g>
+        </svg>
+        <div class="study-controls" aria-label="Interactive drawing controls" hidden>
+          <label class="mark-picker"><span>Ink</span><select id="selected-mark" aria-label="Select ink to edit"><option value="ridge">Ridge</option><option value="sun">Sun</option><option value="stream">Stream</option></select></label>
+          <label class="ink-well" title="Change the selected ink colour"><input type="color" id="ink-color" value="#334770" aria-label="Change selected ink colour"></label>
+          <div class="zoom"><button id="zoom-out" aria-label="Zoom out">−</button><output id="zoom-label" aria-live="polite">100%</output><button id="zoom-in" aria-label="Zoom in">+</button></div>
+          <button id="reset" aria-label="Reset view" title="Reset view">↺</button>
+        </div>
+        <figcaption>Drag the drawing to pan, or use the arrow keys when it has focus.</figcaption>
+      </figure></main>
+</body>
+</html>

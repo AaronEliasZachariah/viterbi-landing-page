@@ -75,45 +75,13 @@
   document.querySelector(".study-controls").hidden = false;
   updateView();
 
-  const features = {
-    layers: {title:"Keep a sketch underneath.", body:"Select a layer to ink, erase, or move its marks. Other visible layers stay faint while you work. Your exports keep their original colors.", caption:"Drawing layers · Android tablet"},
-    colour: {title:"Pick a color by eye or by hex.", body:"Explore swatches around the color wheel, sample ink from your drawing, or enter a precise hex value to match an existing palette.", photo:"media/palette.webp", alt:"Viterbi Ink’s color wheel with swatches around the dial and Palette and Precise modes below.", caption:"Color wheel · Android tablet"},
-    library: {title:"Keep a project together.", body:"Group your notebooks in folders and use the previews to find your way back to a sketch, a study guide, or a set of lecture notes.", photo:"media/library.webp", alt:"Viterbi Ink library with folders of handwritten Android canvases.", caption:"Canvas library · Android tablet"}
-  };
-  const layerImages = {
-    ridge: {photo:"media/ridgeline-active.webp", alt:"Viterbi Ink with the ridgeline layer selected and the sunrise faint behind it."},
-    sun: {photo:"media/sunrise-active.webp", alt:"The same Viterbi Ink drawing with the sunrise layer selected and the ridgeline faint behind it."}
-  };
-  let activeLayer = "ridge";
-  const layerSwitch = document.getElementById("layer-switch");
-  function showImage(image) {
-    const shot = document.getElementById("feature-shot");
-    shot.src = image.photo;
-    shot.alt = image.alt;
-  }
-  function chooseFeature(name) {
-    for (const btn of document.querySelectorAll("[data-feature]")) {
-      const selected = name === btn.dataset.feature;
-      btn.classList.toggle("current", selected);
-      btn.setAttribute("aria-pressed", String(selected));
-    }
-    const feature = features[name];
-    document.getElementById("feature-title").textContent = feature.title;
-    document.getElementById("feature-body").textContent = feature.body;
-    document.getElementById("feature-caption").textContent = feature.caption;
-    layerSwitch.hidden = name !== "layers";
-    showImage(name === "layers" ? layerImages[activeLayer] : feature);
-  }
-  for (const button of document.querySelectorAll("[data-feature]")) {
-    button.addEventListener("click", () => chooseFeature(button.dataset.feature));
-  }
-  for (const button of layerSwitch.querySelectorAll("[data-layer]")) {
-    button.addEventListener("click", () => {
-      activeLayer = button.dataset.layer;
-      for (const other of layerSwitch.querySelectorAll("[data-layer]")) {
-        other.setAttribute("aria-pressed", String(other === button));
-      }
-      showImage(layerImages[activeLayer]);
-    });
-  }
+  art.addEventListener("keydown", event => {
+    const steps = {ArrowLeft: [32, 0], ArrowRight: [-32, 0], ArrowUp: [0, 32], ArrowDown: [0, -32]};
+    const step = steps[event.key];
+    if (!step) return;
+    event.preventDefault();
+    offset.x += step[0];
+    offset.y += step[1];
+    updateView();
+  });
 })();

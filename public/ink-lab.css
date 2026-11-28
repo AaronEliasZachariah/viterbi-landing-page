@@ -1,0 +1,13 @@
+.lab-page {min-height:100vh;background:#eeeee8}
+.lab-head {min-height:70px;justify-content:space-between;border-bottom:1px solid var(--line)}
+.lab-content {max-width:930px;padding-block:42px 65px}
+.lab-content h1 {font-size:clamp(40px,6vw,75px);margin-bottom:12px}
+.study {margin-top:23px;background:#f7f6ee;border:1px solid #a2acc1;border-radius:8px;overflow:hidden}
+#artboard {display:block;width:100%;height:auto;cursor:grab;touch-action:pan-y;user-select:none}
+#artboard.dragging {cursor:grabbing}
+.study-controls {display:flex;align-items:center;gap:10px;padding:7px 12px;flex-wrap:wrap;border-top:1px solid #c5c8bd;background:#fffdf6}
+.study-controls button,.study-controls select {min-height:38px;background:#eaeae1;border:0;border-radius:4px;padding:4px 10px}
+.ink-well input {width:38px;height:36px}
+.mark-picker,.ink-well,.zoom {display:flex;align-items:center;gap:6px}
+.zoom output {width:46px;text-align:center}
+.study figcaption {padding:7px 12px;font-size:13px;color:var(--text);border-top:1px solid var(--line)}
