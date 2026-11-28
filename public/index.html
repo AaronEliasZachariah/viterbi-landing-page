@@ -11,8 +11,8 @@
   <meta property="og:title" content="Viterbi Ink — Infinite canvas. Instant ink.">
   <meta property="og:description" content="An infinite canvas for handwritten notes, drawings and PDFs on Android.">
   <meta property="og:url" content="https://viterbi.aeliasz.com/">
-  <meta property="og:image" content="https://viterbi.aeliasz.com/media/ink-social.jpg">
-  <meta property="og:image:alt" content="A ringed planet drawn in Viterbi Ink, shown on a tablet beside a stylus.">
+  <meta property="og:image" content="https://viterbi.aeliasz.com/media/canvas-share.jpg">
+  <meta property="og:image:alt" content="A handwritten deep-learning mind map on the infinite canvas in Viterbi Ink.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="media/app-icon.webp" type="image/webp">
   <link rel="preload" href="fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
@@ -26,7 +26,7 @@
   <a href="#main" class="skip">Skip to content</a>
   <header class="mast wrap" id="top">
     <a href="./" class="brand"><img src="media/app-icon.webp" width="34" height="34" alt="">Viterbi Ink</a>
-    <nav aria-label="Main navigation"><a href="#gallery">Gallery</a><a href="#community">Reviews</a></nav>
+    <nav aria-label="Main navigation"><a href="#gallery">Features</a><a href="#community">Reviews</a></nav>
     <a class="discord-link" href="https://discord.gg/mxqJMxgtPg" aria-label="Join the Discord community"><img src="media/discord.svg" width="22" height="22" alt=""><span>Join Discord</span></a>
   </header>
   <main id="main">
@@ -41,80 +41,60 @@
           </div>
         </div>
         <div class="hero-screen">
-          <video id="editor-loop" autoplay muted loop playsinline preload="none" poster="media/ink-editor-poster.webp" data-src="media/ink-editor-loop.mp4" aria-label="An infinite zoom inside Viterbi Ink with the drawing tools visible"></video>
+          <video id="editor-loop" autoplay muted loop playsinline preload="none" poster="media/editor-detail-poster.webp" data-src="media/editor-detail-zoom.mp4" aria-label="Zooming into a flower on the canvas with Viterbi Ink’s drawing tools visible"></video>
         </div>
       </div>
     </section>
-    <section class="showcase wrap" id="gallery" aria-labelledby="gallery-title">
-      <div class="section-heading" id="tools"><h2 id="gallery-title">Inside Viterbi Ink</h2></div>
-      <div class="scroll-story" data-scroll-story>
-        <div class="story-stage" aria-hidden="true" hidden></div>
-        <div class="story-scenes">
-          <figure class="story-scene">
-            <img src="media/features/canvas-768.webp" srcset="media/features/canvas-768.webp 768w, media/features/canvas-1600.webp 1600w" sizes="(min-width: 1500px) 872px, (min-width: 760px) 60vw, 94vw" width="1600" height="800" loading="lazy" alt="A black stylus rests beside a tablet displaying a branching, colour-coded map of deep learning.">
-            <figcaption>
-              <h3>Map a whole subject</h3>
-              <p>Loss functions, normalisation and ResNets branch out across this deep-learning map. Zoom out to see how they fit together, then write beside any branch.</p>
-            </figcaption>
-          </figure>
-          <figure class="story-scene">
-            <img src="media/features/diagrams-768.webp" srcset="media/features/diagrams-768.webp 768w, media/features/diagrams-1600.webp 1600w" sizes="(min-width: 1500px) 872px, (min-width: 760px) 60vw, 94vw" width="1600" height="800" loading="lazy" alt="Arrows lead from sources, handwritten notes and highlighted text towards the words ‘Gait variability’.">
-            <figcaption>
-              <h3>Bring your sources into the picture</h3>
-              <p>Place a PDF beside your handwritten notes. In this gait study, arrows connect the research papers to a single question.</p>
-            </figcaption>
-          </figure>
-          <figure class="story-scene">
-            <img src="media/features/zoom-768.webp" srcset="media/features/zoom-768.webp 768w, media/features/zoom-1600.webp 1600w" sizes="(min-width: 1500px) 872px, (min-width: 760px) 60vw, 94vw" width="1600" height="800" loading="lazy" alt="A stylus hovers beside a red poppy inside a round glasshouse window on the tablet.">
-            <figcaption>
-              <h3>Draw at any scale</h3>
-              <p>Zoom from the planet in the opening film to the poppy inside its glasshouse. Even the fine lines of a petal stay sharp.</p>
-            </figcaption>
-          </figure>
-          <figure class="story-scene">
-            <img src="media/features/colour-768.webp" srcset="media/features/colour-768.webp 768w, media/features/colour-1600.webp 1600w" sizes="(min-width: 1500px) 872px, (min-width: 760px) 60vw, 94vw" width="1600" height="800" loading="lazy" alt="A colour wheel is open beside a pencil drawing of an olive-green iris.">
-            <figcaption>
-              <h3>Choose a precise colour</h3>
-              <p>Pick a shade from the wheel, sample a stroke or enter a hex value. The eye study uses olive green and amber to bring out the fibres around the pupil.</p>
-            </figcaption>
-          </figure>
+    <section class="showcase wrap" id="gallery" data-gallery aria-labelledby="pdf-title">
+      <div class="section-heading" id="tools">
+        <h2 id="pdf-title">Work with PDFs</h2>
+        <div class="gallery-controls" hidden>
+          <span class="gallery-count" aria-hidden="true"></span>
+          <button type="button" data-play aria-controls="features-track" aria-label="Play PDF slideshow"></button>
+          <button type="button" data-prev aria-controls="features-track" aria-label="Previous PDF feature"></button>
+          <button type="button" data-next aria-controls="features-track" aria-label="Next PDF feature"></button>
         </div>
       </div>
+      <div class="gallery-track" id="features-track" tabindex="0" role="region" aria-label="PDF features" aria-roledescription="carousel">
+        <figure class="story-scene">
+          <img src="media/features/pdf-dock-768.webp" srcset="media/features/pdf-dock-768.webp 768w, media/features/pdf-dock-1600.webp 1600w" sizes="(min-width: 1500px) 860px, (min-width: 760px) 58vw, 92vw" width="1600" height="1000" loading="lazy" alt="A PDF page on gradient descent docked beside handwritten backpropagation notes in Viterbi Ink.">
+          <figcaption>
+            <h3>Read beside your notes</h3>
+            <p>Dock a paper beside the infinite canvas. Keep the equation in view while you work through the steps in your own handwriting.</p>
+          </figcaption>
+        </figure>
+        <figure class="story-scene">
+          <picture>
+            <source media="(max-width: 759px)" srcset="media/features/pdf-markup-detail.webp">
+            <img src="media/features/pdf-markup-768.webp" srcset="media/features/pdf-markup-768.webp 768w, media/features/pdf-markup-1600.webp 1600w" sizes="(min-width: 1500px) 860px, (min-width: 760px) 58vw, 92vw" width="1600" height="1000" loading="lazy" alt="Handwritten working and arrows pointing to the fitted curve on a PDF assignment graph.">
+          </picture>
+          <figcaption>
+            <h3>Write directly on the page</h3>
+            <p>Highlight a passage, solve a problem in the margin or mark a point on a graph. Your ink stays on the PDF page.</p>
+          </figcaption>
+        </figure>
+        <figure class="story-scene">
+          <img src="media/features/pdf-connect-768.webp" srcset="media/features/pdf-connect-768.webp 768w, media/features/pdf-connect-1600.webp 1600w" sizes="(min-width: 1500px) 860px, (min-width: 760px) 58vw, 92vw" width="1600" height="1000" loading="lazy" alt="Paper excerpts, highlighted passages and handwritten arrows arranged around a study of gait variability.">
+          <figcaption>
+            <h3>Clip a passage to the canvas</h3>
+            <p>Bring excerpts from different papers together and draw connections between them. Each clip can take you back to its original page.</p>
+          </figcaption>
+        </figure>
+      </div>
+      <span class="gallery-status" role="status"></span>
     </section>
-    <section class="showcase studio wrap" aria-labelledby="studio-title">
-      <div class="section-heading"><h2 id="studio-title">From the sketchbook</h2></div>
-      <div class="scroll-story" data-scroll-story>
-        <div class="story-stage" aria-hidden="true" hidden></div>
-        <div class="story-scenes">
-          <figure class="story-scene">
-            <img src="media/listing/cover-960.webp" width="960" height="469" loading="lazy" alt="A ringed planet drawn in Viterbi Ink on a tablet, with the stylus resting on dotted paper.">
-            <figcaption>
-              <h3>Lantern Moon</h3>
-              <p>Bands of ink curve around the planet’s storm. The pale rings sweep past a small ice moon on the right.</p>
-            </figcaption>
-          </figure>
-          <figure class="story-scene">
-            <img src="media/iris-study.webp" width="1120" height="630" loading="lazy" alt="A close study of a hazel eye on dotted paper, with graphite lashes and an amber iris.">
-            <figcaption>
-              <h3>Iris in Graphite and Amber</h3>
-              <p>Fine strokes radiate from the pupil. Short graphite marks in the iris contrast with the long, curved lashes along the upper lid.</p>
-            </figcaption>
-          </figure>
-          <figure class="story-scene">
-            <img src="media/field-study.webp" width="1120" height="630" loading="lazy" alt="A handwritten optics page with two teal waveforms, equations and smaller sketches.">
-            <figcaption>
-              <h3>A Field in the Margin</h3>
-              <p>Two hand-drawn waves make the phase shift visible. Equations, a crossed-out first guess and a small field diagram share the page.</p>
-            </figcaption>
-          </figure>
-          <figure class="story-scene">
-            <img src="media/achilles-study.webp" width="1120" height="630" loading="lazy" alt="A standing figure drawn from behind, with chalk marks on the calf and notes about the tendon.">
-            <figcaption>
-              <h3>The Achilles Study</h3>
-              <p>Red chalk hatching gives the calf its shape. The pale strip between the muscles leads down to the Achilles tendon.</p>
-            </figcaption>
-          </figure>
-        </div>
+    <section class="showcase wrap feature" id="canvas" aria-labelledby="canvas-title">
+      <img src="media/features/canvas-768.webp" srcset="media/features/canvas-768.webp 768w, media/features/canvas-1600.webp 1600w" sizes="(min-width: 1500px) 860px, (min-width: 760px) 58vw, 92vw" width="1600" height="800" loading="lazy" alt="A tablet and stylus beside a branching, colour-coded mind map of deep learning.">
+      <div class="feature-copy">
+        <h2 id="canvas-title">The infinite canvas</h2>
+        <p>Map a whole subject by hand. Lasso a branch to move it, zoom in to write an equation and zoom out to see how the ideas connect.</p>
+      </div>
+    </section>
+    <section class="showcase wrap feature" id="colour" aria-labelledby="colour-title">
+      <img src="media/palette.webp" width="1200" height="750" loading="lazy" alt="Viterbi Ink’s colour wheel open on the canvas, with rings of swatches and the selected yellow at its centre.">
+      <div class="feature-copy">
+        <h2 id="colour-title">Build your colour palette</h2>
+        <p>Pick a swatch from the wheel, sample existing ink with the eyedropper or enter a hex code. Keep your favourite colours together for the next stroke.</p>
       </div>
     </section>
     <section class="community wrap" id="community" aria-labelledby="reviews-title">
