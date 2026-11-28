@@ -1,0 +1,126 @@
+.showcase .section-heading {
+  margin-bottom: clamp(20px, 2.5vw, 40px);
+}
+.studio {
+  border-top: 1px solid var(--rule);
+}
+.story-scenes {
+  display: grid;
+  gap: clamp(30px, 5vw, 70px);
+}
+.story-scene {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(28px, 5vw, 88px);
+}
+.story-scene img {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+.story-scene figcaption {
+  max-width: 37ch;
+}
+.story-scene h3 {
+  font-size: clamp(25px, 2.45vw, 42px);
+  line-height: 1.13;
+  letter-spacing: -.045em;
+  text-wrap: balance;
+}
+.story-scene p {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: clamp(15px, 1.18vw, 19px);
+  line-height: 1.65;
+}
+.scroll-story.is-tracking {
+  --stage-top: max(20px, calc(50svh - min(16.5vw, 235px)));
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+  align-items: start;
+  column-gap: clamp(32px, 5vw, 90px);
+}
+.is-tracking .story-stage {
+  position: sticky;
+  top: var(--stage-top);
+  align-self: start;
+}
+.stage-frame {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  aspect-ratio: 2 / 1;
+  max-height: 68svh;
+  border-radius: 8px;
+  background: var(--navy);
+}
+.stage-image {
+  flex: 0 0 100%;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  object-fit: contain;
+}
+.stage-track {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  transition: transform 360ms cubic-bezier(.22, .7, .2, 1);
+}
+.stage-progress {
+  display: flex;
+  gap: 5px;
+  width: 80px;
+  margin: 13px auto 0;
+}
+.stage-progress i {
+  flex: 1;
+  height: 3px;
+  background: var(--rule);
+}
+.stage-progress .is-current {
+  background: var(--blue);
+}
+.is-tracking .story-scenes {
+  gap: 0;
+}
+.is-tracking .story-scene {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: clamp(290px, 58svh, 560px);
+  border-bottom: 1px solid var(--rule);
+}
+.is-tracking .story-scene:last-child {
+  border-bottom: 0;
+}
+.is-tracking .story-scene > img {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+}
+.studio .is-tracking {
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.55fr);
+  --stage-top: max(20px, calc(50svh - min(18vw, 256px)));
+}
+.studio .is-tracking .story-stage {
+  grid-column: 2;
+  grid-row: 1;
+}
+.studio .is-tracking .story-scenes {
+  grid-column: 1;
+  grid-row: 1;
+}
+.studio .stage-frame {
+  aspect-ratio: 16 / 9;
+}
+@media (max-width: 759px) {
+  .story-scene {grid-template-columns: 1fr; gap: 15px}
+  .story-scene figcaption {max-width: 52ch}
+  .story-scene p {margin-top: 7px}
+}
+@media (prefers-reduced-motion: reduce) {
+  .stage-track {transition: none}
+}
