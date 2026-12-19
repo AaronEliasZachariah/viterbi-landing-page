@@ -24,7 +24,7 @@ function card(item, source) {
   const byline = isPlay ? `<a href="https://play.google.com/store/apps/details?id=com.viterbi&amp;reviewId=${item.id}" aria-label="Read ${name} on Google Play">${name}</a>` : name;
   const info = isPlay ? starRating(item.rating) +
     (item.translated ? `<small>From ${escape(item.translated)}</small>` : '') :
-    `<small>${source}${item.summary ? ' · Summary' : ''}</small>`;
+    `<small>${item.subject ? 'Email subject' : source}${item.summary ? ' · Summary' : ''}</small>`;
   const text = item.summary ? `<p>${escape(item.summary)}</p>` : `<blockquote>${escape(item.body)}</blockquote>`;
   return `          <li class="review-card" data-source="${source}">
             <h3>${escape(item.title)}</h3>
@@ -59,6 +59,7 @@ for (const [i, entry] of longer.entries()) {
 }
 playRow.push(...short);
 const summaryCounts = {'Google Play':play.length, Discord:discord.length+quotes.length, Email:email.length};
+for (const item of email) assert.ok(item.body && !item.summary && !item.author && !item.body.includes('@'), 'Email excerpts must be anonymous quotes');
 assert.equal(new Set(play.map(item=>item.id)).size, play.length);
 for (const item of play) assert.match(item.id, /^[0-9a-f-]{36}$/);
 assert.equal(new Set([...play,...quotes,...discord,...email].map(i=>i.body||i.summary)).size, total);
@@ -89,7 +90,7 @@ ${lowerRow.map(({item,source})=>card(item,source)).join('\n')}
 ${Object.entries(summaryCounts).map(([source,count])=>`          <button type="button" aria-pressed="false" data-filter="${source}">${source} ${count}</button>`).join('\n')}
         </div>
         <div class="reader-body">
-          <p class="reader-note">Only Google Play reviews have star ratings. Headings describe the topics. Summaries protect the privacy of people who wrote to us.</p>
+          <p class="reader-note">Selected Google Play reviews, Discord feedback and anonymous email excerpts. Star ratings come from Google Play.</p>
           <ul class="reader-list"></ul>
         </div>
       </dialog>

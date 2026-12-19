@@ -68,6 +68,8 @@
 }
 .review-stars .empty {background: #617796}
 .review-card :is(p, blockquote) {white-space: pre-line}
+.review-card[data-source="Email"] blockquote::before {content: "“"}
+.review-card[data-source="Email"] blockquote::after {content: "”"}
 .rolling .review-set :is(p, blockquote) {
   display: -webkit-box;
   -webkit-box-orient: vertical;

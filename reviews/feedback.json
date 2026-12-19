@@ -58,14 +58,6 @@
       "body": "Best note-taking app so far! Installed it just 2 days ago, and I'm already in love with it! The S Pen experience is as smooth as Samsung Notes, but with the unlimited canvas I've always wanted. Absolutely amazing! I rarely write reviews, but exceptional work deserves appreciation. A few glitches need fixing: once, an hour of notes wasn't saved, and sometimes the pen stops responding or lines break. Kudos to the developer! Please keep improving this app and, if possible,keep it free and ad-free."
     },
     {
-      "id": "da3a05df-b53b-4f0f-ab5b-b82b4cc14d18",
-      "author": "Eric Nix",
-      "date": "2026-12-01",
-      "rating": 4,
-      "title": "Writing in a pop-up window",
-      "body": "If i open the app in popup window... its input lines drawings or you can say strokes sifts to upper left everytime.... hope you can fix it in future update... thnx.."
-    },
-    {
       "id": "be6ebd60-ae6a-4374-8a76-9df879dc8bd4",
       "author": "Uvansh deep Singh Goraya",
       "date": "2026-11-30",
@@ -367,28 +359,29 @@
   ],
   "email": [
     {
-      "title": "Back in the lecture hall",
-      "summary": "A student found Viterbi convenient for taking notes in lectures and seminars. After reporting a split-screen pen issue, they tried the update and confirmed their handwriting lined up with the pen tip again.",
+      "title": "Improvements over time",
+      "body": "I find the app very convenient, and I've noticed significant improvements since I first downloaded it.",
       "date": "2026-12-19"
     },
     {
       "title": "Room for ideas",
-      "summary": "One reader especially liked the infinite canvas for organising ideas and taking notes. They’d also like a straight-line tool for diagrams and a way to keep editing across devices.",
+      "body": "I really enjoy using the app, especially its infinite canvas, which makes it great for organizing ideas and taking notes.",
       "date": "2026-12-19"
     },
     {
       "title": "Speed and simplicity",
-      "summary": "After trying several infinite canvas apps, one regular user ranked Viterbi among the best. They valued its speed, responsiveness and simple, ad-free design.",
+      "body": "What I particularly love about Viterbi Ink is how thoughtfully it is built. It is lightweight, incredibly fast, smooth, and responsive. It is ad-free, and instead of overwhelming users with unnecessary features and bloat, it focuses on the things that actually matter.",
       "date": "2026-12-15"
     },
     {
-      "title": "Ideas for future updates",
-      "summary": "One user wrote to say they loved Viterbi and offered to suggest features they hoped to see in future updates.",
-      "date": "2026-11-30"
+      "title": "A note of appreciation",
+      "body": "I love your app VITERBI ink",
+      "date": "2026-11-30",
+      "subject": true
     },
     {
       "title": "Seeing feedback put to work",
-      "summary": "An early tester noticed two changes in the release notes, text deletion and PDF multi-select. They felt the changes showed that feedback from testing was shaping the app.",
+      "body": "I saw the release notes - delete showing when you select text on its own, and multi-select working in the PDF reader panel. Both of those read like real tester reports rather than things you'd have thought of alone, which is the sign the test is doing its job.",
       "date": "2026-08-05",
       "tester": true
     }
