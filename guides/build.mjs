@@ -25,6 +25,54 @@ function homePart(pattern) {
 const header = homePart(/<header class="mast[^]*?<\/header>/)
   .replaceAll('href="#', 'href="/#').replace('href="./"', 'href="/"');
 const install = homePart(/<a class="install"[^]*?<\/a>/);
+const store = install.match(/href="([^"]+)"/)[1];
+const app = {
+  '@id': origin + '/#app',
+  '@type': 'SoftwareApplication',
+  name: 'Viterbi: Infinite Canvas Notes',
+  alternateName: 'Viterbi',
+  operatingSystem: 'Android',
+  applicationCategory: 'ProductivityApplication',
+  url: origin + '/',
+  installUrl: store,
+  sameAs: store,
+};
+const imageURL = file => origin + '/media/' + file;
+const notes = 'features/pdf-dock-1600.webp';
+const canvas = 'features/canvas-1600.webp';
+const poster = 'editor-detail-poster.webp';
+const homeImages = [notes, canvas, 'features/pdf-markup-1600.webp', 'features/pdf-connect-1600.webp', 'features/eyes-1600.webp', poster];
+const pageImages = new Map([['', homeImages]]);
+
+function guideImage(g) {
+  if (g.art === 'library') return 'library.webp';
+  if (g.art === 'loop') return poster;
+  if (g.focus) return 'features/' + g.art + '-1600.webp';
+  // The interactive exercises are inline illustrations, not screenshots.
+  return null;
+}
+
+function imageMetadata(slug, title, file, alt) {
+  const image = imageURL(file);
+  const page = {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    url: origin + '/' + slug,
+    name: title,
+    ...(pageImages.has(slug) && {
+      primaryImageOfPage: {'@type': 'ImageObject', contentUrl: image, caption: alt},
+    }),
+    ...(slug ? {about: app} : {
+      mainEntity: {...app, image, screenshot: homeImages.map(imageURL)},
+    }),
+  };
+  return `<meta property="og:image" content="${image}">
+  <meta property="og:image:alt" content="${escape(alt)}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="${image}">
+  <meta name="twitter:image:alt" content="${escape(alt)}">
+  <script type="application/ld+json">${JSON.stringify(page, null, 2).replaceAll('<', '\\u003c')}</script>`;
+}
 const footer = homePart(/<footer class="footer[^]*?<\/footer>/)
   .replace('href="#top"', 'href="/"');
 const items = guides.map(g => `        <li><a href="/${g.slug}">${escape(g.label)} <span aria-hidden="true">→</span></a></li>`);
@@ -51,7 +99,7 @@ function visual(g) {
     const library = g.art === 'library';
     const height = ['pdf-dock', 'library'].includes(g.art) ? 1000 : 800;
     const path = '/media/features/' + g.art;
-    const src = library ? '/media/library.webp' : path + '-1600.webp';
+    const src = '/media/' + guideImage(g);
     const srcset = library ? '' : `srcset="${path}-768.webp 768w, ${src} 1600w" sizes="(max-width: 800px) 92vw, (min-width: 1500px) 750px, 50vw"`;
     example = `<img src="${src}" ${srcset} width="1600" height="${height}" alt="${escape(g.alt)}"
               style="transform-origin: ${g.focus[0]}% ${g.focus[1]}%" fetchpriority="high">`;
@@ -68,8 +116,12 @@ function guidePage(g) {
   const title = escape(g.title);
   const description = escape(g.description);
   const heading = escape(g.headline).replace(escape(g.accent), '<span>' + escape(g.accent) + '</span>');
-  const picture = g.focus ? (g.art === 'library' ? 'library.webp' : 'features/' + g.art + '-1600.webp')
-    : g.art === 'loop' ? 'editor-detail-poster.webp' : 'canvas-share.jpg';
+  const picture = guideImage(g);
+  if (picture) pageImages.set(g.slug, [picture]);
+  const [preview, caption] = picture
+    ? [picture, g.art === 'loop' ? 'A drawing of a ringed planet on Viterbi’s dark canvas.' : g.alt]
+    : g.art === 'fraction' ? [notes, 'Handwritten equations beside a PDF in Viterbi.']
+    : [canvas, 'A tablet showing a freehand mind map in Viterbi.'];
   const script = g.art === 'loop' ? 'showcase.js' : 'guides.js';
   const steps = g.steps.map(s => `          <li><h3>${escape(s.title)}</h3><p>${escape(s.body)}</p></li>`);
   const questions = g.faq.map(f => `          <details><summary>${escape(f.question)}</summary><p>${escape(f.answer)}</p></details>`);
@@ -88,8 +140,7 @@ function guidePage(g) {
   <meta property="og:title" content="${title}">
   <meta property="og:description" content="${description}">
   <meta property="og:url" content="${canonical}">
-  <meta property="og:image" content="${origin}/media/${picture}">
-  <meta name="twitter:card" content="summary_large_image">
+  ${imageMetadata(g.slug, g.title, preview, caption)}
   <link rel="icon" href="/media/app-icon.webp" type="image/webp">
   <link rel="preload" href="/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/theme.css">
@@ -144,11 +195,21 @@ for (const [i, g] of guides.entries()) {
 }
 const block = /    <!-- Guide index -->[^]*?    <!-- End guide index -->/;
 assert.match(home, block);
-publish('index.html', home.replace(block, '    <!-- Guide index -->\n' + directory + '\n    <!-- End guide index -->'));
+const imagesBlock = /  <!-- App images -->[^]*?  <!-- End app images -->/;
+assert.match(home, imagesBlock);
+const homeMeta = imageMetadata('', app.name, notes, 'Viterbi on Android with handwritten notes beside a PDF on gradient descent.');
+publish('index.html', home
+  .replace(block, '    <!-- Guide index -->\n' + directory + '\n    <!-- End guide index -->')
+  .replace(imagesBlock, '  <!-- App images -->\n  ' + homeMeta + '\n  <!-- End app images -->'));
 const paths = ['', ...guides.map(g => g.slug), 'ink-lab', 'privacy'];
+function sitemapEntry(slug) {
+  const images = (pageImages.get(slug) || []).map(file =>
+    '    <image:image><image:loc>' + escape(imageURL(file)) + '</image:loc></image:image>');
+  return ['  <url>', '    <loc>' + origin + '/' + slug + '</loc>', ...images, '  </url>'].join('\n');
+}
 publish('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${paths.map(slug => `  <url><loc>${origin}/${slug}</loc></url>`).join('\n')}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+${paths.map(sitemapEntry).join('\n')}
 </urlset>
 `);
 console.log(`${check ? 'Checked' : 'Built'} ${guides.length} guides and ${paths.length} sitemap entries.`);

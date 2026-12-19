@@ -5,6 +5,7 @@ from urllib.parse import urljoin, urlsplit
 from urllib.request import Request, urlopen
 from urllib.robotparser import RobotFileParser
 from xml.etree import ElementTree
+import json
 import sys
 
 ROOT = Path(__file__).resolve().parent.parent / "public"
@@ -32,10 +33,15 @@ class Page(HTMLParser):
         super().__init__()
         self.route = route
         self.tags = []
+        self.metadata = []
         self.feed(load(route))
 
     def handle_starttag(self, tag, attrs):
         self.tags.append((tag, dict(attrs)))
+
+    def handle_data(self, data):
+        if self.lasttag == 'script' and self.tags[-1][1].get("type") == "application/ld+json" and data.strip():
+            self.metadata.append(json.loads(data))
 
     def values(self, kind, key, **filters):
         return [attrs.get(key) for tag, attrs in self.tags if tag == kind and filters.items() <= attrs.items()]
@@ -49,6 +55,11 @@ urls = [loc.text for loc in sitemap.findall("{*}url/{*}loc")]
 expected = {HOST + "/" + ("" if f.stem == "index" else f.stem) for f in ROOT.glob("*.html")}
 assert len(urls) == len(expected) and set(urls) == expected, set(urls) ^ expected
 pages = {}
+image_map = {
+    item.findtext("{*}loc"): [loc.text for loc in item.findall("{*}image/{*}loc")]
+    for item in sitemap.findall("{*}url")
+}
+assets = set()
 for url in urls:
     assert robots.can_fetch(AGENT, url), url
     page = Page(urlsplit(url).path)
@@ -56,7 +67,38 @@ for url in urls:
     assert len(page.values("h1", "id")) == 1, url
     assert all("noindex" not in v.lower() for v in page.values("meta", "content", name="robots")), url
     assert any(page.values("meta", "content", name="description")), url
+    if page.route not in ("/privacy", "/ink-lab"):
+        metadata, = page.metadata
+        assert metadata["url"] == url, url
+        app = metadata["mainEntity" if page.route == "/" else "about"]
+        assert app["installUrl"] == "https://play.google.com/store/apps/details?id=com.viterbi"
+        preview, = page.values("meta", "content", property="og:image")
+        assert page.values("meta", "content", name="twitter:image") == [preview], url
+        assert any(page.values("meta", "content", property="og:image:alt")), url
+        assets.add(preview)
+        rendered = page.values("img", "src") + page.values("video", "poster")
+        for srcset in page.values("img", "srcset"):
+            if srcset:
+                rendered.extend(part.split()[0] for part in srcset.split(","))
+        assert set(image_map[url]) <= {urljoin(url, s) for s in rendered if s}, url
+        assets.update(image_map[url])
+        if image_map[url]:
+            assert metadata["primaryImageOfPage"]["contentUrl"] == preview == image_map[url][0], url
+        else:
+            assert "primaryImageOfPage" not in metadata, url
+        if page.route == "/":
+            assert app["screenshot"] == image_map[url] and len(image_map[url]) > 1
     pages[url] = page
+
+for asset in sorted(assets):
+    assert asset.startswith(HOST + "/media/") and robots.can_fetch(AGENT, asset), asset
+    source = ROOT / urlsplit(asset).path.lstrip("/")
+    assert source.is_file(), asset
+    if LIVE:
+        with urlopen(Request(asset, headers={"User-Agent": AGENT}), timeout=15) as response:
+            assert response.status == 200 and response.headers.get_content_type().startswith("image/"), asset
+            assert response.read() == source.read_bytes(), asset
+print(len(assets), "image files passed screenshot and preview checks.")
 
 for url, page in pages.items():
     for href in page.values("a", "href"):

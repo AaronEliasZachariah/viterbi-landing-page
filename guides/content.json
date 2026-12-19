@@ -33,7 +33,7 @@
     "accent": "mind map",
     "exercise": "Map a subject by hand",
     "art": "canvas",
-    "alt": "A handwritten mind map of deep learning topics branching out across a tablet.",
+    "alt": "A handwritten mind map of deep learning topics on Viterbi’s infinite canvas.",
     "focus": [
       49,
       52
@@ -73,7 +73,7 @@
     "accent": "S Pen",
     "exercise": "Adjust your pen and touch settings",
     "art": "diagrams",
-    "alt": "A stylus beside handwritten notes, arrows and extracts from research papers on a tablet.",
+    "alt": "A stylus beside handwritten notes and research excerpts connected by arrows in Viterbi.",
     "focus": [
       53,
       63
@@ -113,7 +113,7 @@
     "accent": "lecture slides",
     "exercise": "Study a PDF side by side",
     "art": "pdf-dock",
-    "alt": "A PDF on gradient descent open beside handwritten notes on a dark grid.",
+    "alt": "A PDF on gradient descent open beside handwritten study notes in Viterbi.",
     "focus": [
       37,
       70
@@ -197,7 +197,7 @@
     "accent": "Endless Paper",
     "exercise": "Hide a drawing inside a drawing",
     "art": "zoom",
-    "alt": "A stylus adding detail to a flower inside a zoomed drawing of a greenhouse.",
+    "alt": "A stylus adding detail to a flower inside a greenhouse drawing in Viterbi.",
     "focus": [
       56,
       65
@@ -280,11 +280,11 @@
     "alt": "Zoom from a ringed planet to a moon, a greenhouse and a dewdrop, then back out."
   },
   {
-    "slug": "vector-handwriting",
-    "title": "Vector handwriting on Android tablets | Viterbi",
-    "description": "See how vector ink keeps handwriting sharp as you zoom. Edit a handwritten equation, share a close-up and keep the original strokes in a Viterbi backup.",
+    "slug": "handwritten-notes-android",
+    "title": "Handwritten notes on Android tablets | Viterbi",
+    "description": "Zoom in on handwritten notes without blurring the lines. Move part of an equation, share a close-up and keep an editable copy in Viterbi.",
     "headline": "Keep your handwriting sharp as you zoom",
-    "lead": "Viterbi saves your handwriting as strokes it can redraw at different sizes. Try writing a fraction and editing its numerator to see what that means for your notes.",
+    "lead": "Need to squeeze one more step into a calculation? Zoom in, move a number and write in the gap. Viterbi keeps each pen stroke sharp as you zoom.",
     "steps": [
       {
         "title": "Write a fraction",
@@ -309,7 +309,7 @@
         "answer": "A photo keeps the resolution of the original camera image. If a symbol looks blurry, zoom in and trace it with your pen on a separate layer. The new ink stays sharp as you enlarge it."
       }
     ],
-    "label": "Vector handwriting",
+    "label": "Handwritten notes on Android",
     "accent": "handwriting",
     "exercise": "Edit a handwritten equation",
     "art": "fraction",
