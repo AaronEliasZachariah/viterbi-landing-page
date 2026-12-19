@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Infinite zoom drawing on Android | Viterbi</title>
+  <meta name="description" content="Hide a night sky inside a single handwritten letter. Learn how to control pen thickness, keep the canvas steady and find tiny details again in Viterbi.">
+  <link rel="canonical" href="https://viterbi.aeliasz.com/infinite-zoom">
+  <meta name="theme-color" content="#0d192e">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Infinite zoom drawing on Android | Viterbi">
+  <meta property="og:description" content="Hide a night sky inside a single handwritten letter. Learn how to control pen thickness, keep the canvas steady and find tiny details again in Viterbi.">
+  <meta property="og:url" content="https://viterbi.aeliasz.com/infinite-zoom">
+  <meta property="og:image" content="https://viterbi.aeliasz.com/media/editor-detail-poster.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/media/app-icon.webp" type="image/webp">
+  <link rel="preload" href="/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/theme.css">
+  <link rel="stylesheet" href="/notebook.css">
+  <link rel="stylesheet" href="/guides.css">
+  <script src="/showcase.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="mast wrap" id="top">
+    <a href="/" class="brand"><img src="media/app-icon.webp" width="34" height="34" alt="">Viterbi</a>
+    <nav aria-label="Main navigation"><a href="/#canvas">Features</a><a href="/#guides">Guides</a><a href="/#community">Reviews</a></nav>
+    <a class="discord-link" href="https://discord.gg/mxqJMxgtPg" aria-label="Join the Discord community"><img src="media/discord.svg" width="22" height="22" alt=""><span>Join Discord</span></a>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="guide-title">
+      <div class="guide-intro wrap">
+        <div class="guide-copy">
+          <a class="guide-back" href="/#guides"><span aria-hidden="true">←</span> All guides</a>
+          <h1 id="guide-title">Draw a <span>galaxy</span> inside a letter</h1>
+          <p>Try infinite zoom with a single handwritten word. Start with the whole word on screen, then work your way down to a planet hidden inside a star.</p>
+          <a class="install" href="https://play.google.com/store/apps/details?id=com.viterbi"><img src="media/google-play.svg" width="21" height="23" alt="">Get it on Google Play</a>
+        </div>
+        <figure class="guide-art">
+          <video id="editor-loop" muted playsinline loop preload="none" width="1280" height="720"
+            poster="/media/editor-detail-poster.webp" data-src="/media/editor-detail-zoom.mp4" aria-label="Zoom from a ringed planet to a moon, a greenhouse and a dewdrop, then back out."></video>
+          <button type="button" id="motion-toggle" class="motion-toggle" aria-controls="editor-loop" aria-label="Play animation" hidden><span aria-hidden="true"></span></button>
+        </figure>
+      </div>
+    </section>
+    <section class="lesson wrap" aria-labelledby="exercise">
+      <h2 id="exercise">Draw at three scales</h2>
+      <ol>
+          <li><h3>Choose a starting point</h3><p>Write the word Orbit in large letters. Leave the centre of the O empty. Open Bookmarks, choose Save this view and call it Orbit. That gives you a way back even when the edges of the letter disappear.</p></li>
+          <li><h3>Fill the letter with stars</h3><p>Spread two fingers inside the O until the empty space fills the screen. With Adaptive thickness on, draw a spiral of small stars. Leave one star hollow. Pinch back out a little to see how fine the new lines look beside the original lettering.</p></li>
+          <li><h3>Go one level deeper</h3><p>Zoom into the hollow star and draw a planet with rings. Save a second view called Planet. Tap Orbit in Bookmarks, then try to find your planet by zooming in manually. Tap Planet whenever you want a shortcut.</p></li>
+      </ol>
+    </section>
+    <section class="questions wrap" aria-labelledby="faq">
+      <h2 id="faq">Common questions</h2>
+      <div>
+          <details><summary>Why does my pen fill the screen when I zoom in?</summary><p>Fixed thickness keeps the pen width tied to the canvas, so the tip grows on screen as you zoom in. Use the control beside the pen size to turn on Adaptive thickness for finer details. Existing marks stay as drawn.</p></details>
+          <details><summary>How do I stop the drawing from turning?</summary><p>Open Orientation and choose Lock rotation. You can still pan and zoom with two fingers while the word stays upright. This setting controls the whole view, so you can keep it on as you move between details.</p></details>
+      </div>
+    </section>
+    <nav class="next-guides wrap" aria-label="Related guides">
+      <a class="guide-link" href="/#guides"><span aria-hidden="true">←</span> All guides</a>
+      <a class="guide-link" href="/vector-handwriting">Vector handwriting <span aria-hidden="true">→</span></a>
+    </nav>
+  </main>
+  <footer class="footer wrap" id="creator">
+    <a class="brand" href="/"><img src="media/app-icon.webp" width="27" height="27" alt="">Viterbi</a>
+    <a href="https://aeliasz.com/projects/viterbi/">Aaron Elias Zachariah</a>
+    <a href="ink-lab">Ink demo</a>
+    <a href="mailto:contact@aeliasz.com">Contact</a>
+    <a href="privacy">Privacy policy</a>
+  </footer>
+</body>
+</html>

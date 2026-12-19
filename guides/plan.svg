@@ -1,0 +1,42 @@
+<svg viewBox="0 0 720 440" role="img" aria-labelledby="plan-title" xmlns="http://www.w3.org/2000/svg">
+  <title id="plan-title"><!-- description --></title>
+  <defs>
+    <pattern id="paper" width="20" height="20" patternUnits="userSpaceOnUse">
+      <rect width="20" height="20" fill="#eff6ff"/>
+      <path d="M20 0H0V20" stroke="#bfd6ee" fill="none"/>
+    </pattern>
+    <g id="desk" stroke="#165eb7" fill="#cfe2ff" stroke-width="3">
+      <rect width="151" height="65" rx="3"/>
+      <path d="M15 14h64v9H15zM97 21l30-6 7 32-30 6z" fill="#eff6ff"/>
+      <path d="M17 38h59v16H17zM95 42a5 7 0 1 1-10 0 5 7 0 1 1 10 0" fill="#eff6ff" stroke-width="2"/>
+      <rect x="48" y="79" width="55" height="47" rx="12"/>
+      <path d="M43 122Q75 137 108 122" stroke-width="7" fill="none"/>
+    </g>
+  </defs>
+  <rect width="720" height="440" fill="url(#paper)"/>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <g fill="none" stroke="#1d3559">
+      <path d="M310 361H126V60H594V361H405" stroke-width="9"/>
+      <path d="M190 59H329" stroke="#eff6ff" stroke-width="13"/>
+      <path d="M190 55H329M190 64H329M260 55V64" stroke="#397fc1" stroke-width="3"/>
+      <path d="M310 359V264" stroke-width="4"/>
+      <path d="M310 264a95 95 0 0 1 95 95" stroke-dasharray="5 6" stroke-width="2"/>
+      <g fill="#dce7f4" stroke-width="2">
+        <rect x="443" y="90" width="121" height="204" rx="8"/>
+        <rect x="461" y="100" width="85" height="38" rx="10" fill="#fff"/>
+        <path d="M443 153h121m-121 12h121"/>
+        <rect x="464" y="310" width="110" height="36" rx="3"/>
+        <path d="M520 310v36M160 82v210"/>
+        <circle cx="160" cy="314" r="24"/>
+        <circle cx="160" cy="314" r="10"/>
+      </g>
+    </g>
+    <use class="original" href="#desk" transform="translate(199 242) rotate(-90)"/>
+    <use class="changed" href="#desk" transform="translate(182 82)"/>
+  </g>
+  <g font-family="Jakarta, sans-serif" font-size="18" font-weight="680" text-anchor="middle" fill="#1d3559">
+    <text x="259" y="36">Window</text>
+    <text x="357" y="395">Door</text>
+    <text x="504" y="226">Bed</text>
+  </g>
+</svg>

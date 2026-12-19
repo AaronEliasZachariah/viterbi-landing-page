@@ -1,0 +1,130 @@
+/* Shared directory on the homepage */
+.guide-index, .lesson, .questions {
+  padding-block: clamp(38px, 4.5vw, 76px);
+}
+.guide-index, .questions, .next-guides {border-top: 1px solid var(--rule)}
+.guide-index ul, .lesson ol {display: grid; padding: 0; margin: 0; list-style: none}
+.guide-index ul {grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 6vw}
+.guide-index li {border-top: 1px solid var(--rule)}
+.guide-index a, .guide-link, .guide-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 670;
+  text-decoration: none;
+  color: var(--blue);
+}
+.guide-index a {
+  width: 100%;
+  padding-block: 17px;
+  justify-content: space-between;
+  color: var(--white);
+  font-size: clamp(17px, 1.4vw, 23px);
+  letter-spacing: -.02em;
+}
+.guide-index a span {font-weight: 500; color: var(--blue)}
+.guide-index a:hover, .guide-link:hover, .guide-back:hover {
+  color: var(--blue);
+  text-decoration: underline;
+  text-underline-offset: .3em;
+}
+@media (max-width: 390px) {
+  .mast, .mast nav {gap: 10px}
+}
+@media (max-width: 360px) {
+  .mast {flex-wrap: wrap; gap: 0; padding-top: 8px}
+  .mast nav {order: 1; width: 100%; justify-content: space-between}
+  .mast .discord-link {margin-left: auto}
+}
+@media (max-width: 660px) {
+  .guide-index ul {grid-template-columns: 1fr}
+  .guide-index a {padding-block: 13px}
+}
+
+/* The guide opens on a working example, framed by the home page's grid. */
+.guide-intro {
+  display: grid;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+  align-items: center;
+  gap: clamp(28px, 4.5vw, 78px);
+  padding-block: clamp(38px, 4.8vw, 82px);
+}
+.guide-back {font-size: 14px; padding-block: 6px; margin-bottom: 14px}
+.guide-copy h1 {
+  font-size: clamp(38px, 4vw, 67px);
+  font-weight: 670;
+  letter-spacing: -.05em;
+  word-spacing: .04em;
+  line-height: 1.09;
+  text-wrap: balance;
+}
+.guide-copy h1 span {color: var(--blue)}
+.guide-copy p {
+  margin-block: 20px 26px;
+  max-width: 46ch;
+  font-size: clamp(16px, 1.2vw, 19px);
+  color: var(--muted);
+  line-height: 1.6;
+}
+.guide-art {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--rule);
+  background: var(--panel);
+  border-radius: 12px;
+  isolation: isolate;
+}
+.guide-art :is(video, img, svg) {display: block; width: 100%; height: auto}
+.guide-art button {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  background: var(--navy);
+  color: var(--white);
+  border: 1px solid var(--muted);
+}
+.guide-art button:hover {background: var(--raised)}
+.guide-art button:focus-visible {outline: 3px solid var(--white); outline-offset: -5px}
+.detail-button {padding: 10px 15px; font-size: 14px; font-weight: 670; border-radius: 6px}
+.guide-art .changed, .guide-art .is-changed .original {opacity: 0}
+.guide-art .is-changed .changed {opacity: 1}
+.guide-art .is-changed img {transform: scale(1.95)}
+.guide-art .is-changed .numerator {transform: translateX(-106px)}
+@media (prefers-reduced-motion: no-preference) {
+  .guide-art img, .guide-art .numerator {transition: transform .52s cubic-bezier(.2,.8,.3,1)}
+  .guide-art .changed, .guide-art .original {transition: opacity .24s ease}
+  .guide-art .is-changed .numerator + .changed {transition-delay: .32s}
+}
+
+.lesson h2, .questions h2 {
+  font-size: clamp(29px, 2.75vw, 46px);
+  letter-spacing: -.04em;
+  line-height: 1.15;
+  font-weight: 660;
+  text-wrap: balance;
+}
+.lesson ol {grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(26px, 4vw, 75px); margin-top: 32px}
+.lesson li {counter-increment: step}
+.lesson h3 {font-size: clamp(19px, 1.55vw, 26px); font-weight: 650; letter-spacing: -.035em; line-height: 1.3}
+.lesson h3::before {content: counter(step) ". "; color: var(--blue)}
+.lesson p, .questions p {margin-top: 12px; color: var(--muted); line-height: 1.75; text-wrap: pretty}
+.questions {display: grid; grid-template-columns: 1fr 1.8fr; gap: 36px}
+.questions details + details {border-top: 1px solid var(--rule)}
+.questions summary {font-size: clamp(17px, 1.35vw, 22px); font-weight: 650; padding-block: 16px; cursor: pointer; letter-spacing: -.025em}
+.questions summary::marker {color: var(--blue)}
+.questions p {margin: 0 0 22px; max-width: 68ch}
+.questions .guide-link {margin-top: 18px}
+.next-guides {padding-block: 22px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 15px}
+@media (max-width: 850px) {
+  .guide-intro, .lesson ol, .questions {grid-template-columns: 1fr}
+  .guide-intro {padding-block: 22px 32px}
+  .guide-copy h1 {font-size: clamp(36px, 7vw, 52px)}
+  .guide-copy p {margin-block: 14px 20px; max-width: 60ch}
+  .lesson p {margin-top: 8px; max-width: 66ch}
+  .questions {gap: 12px}
+  .guide-art button {bottom: 8px; right: 8px}
+  .detail-button {padding: 9px 12px; font-size: 13px}
+}
+@media (max-width: 420px) {
+  .guide-art:has(svg) .detail-button {position: static; width: 100%; border: 0; border-radius: 0}
+}

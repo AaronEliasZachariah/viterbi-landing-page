@@ -1,0 +1,154 @@
+// Run with Node from any directory. Commit the static output alongside the source.
+import { readFileSync, writeFileSync } from 'node:fs';
+import { strict as assert } from 'node:assert';
+
+const origin = 'https://viterbi.aeliasz.com';
+const read = file => readFileSync(new URL(file, import.meta.url), 'utf8').replaceAll('\r\n', '\n');
+const guides = JSON.parse(read('content.json'));
+const home = read('../public/index.html');
+const escape = value => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
+const check = process.argv.includes('--check');
+
+function publish(file, html) {
+  const path = '../public/' + file;
+  if (check) assert.ok(read(path) === html, file + ' is stale. Run node guides/build.mjs');
+  else writeFileSync(new URL(path, import.meta.url), html);
+}
+
+function homePart(pattern) {
+  const match = home.match(pattern);
+  assert.ok(match, 'Missing shared homepage component ' + pattern);
+  return match[0];
+}
+
+// Use the same brand, store link and navigation on every page.
+const header = homePart(/<header class="mast[^]*?<\/header>/)
+  .replaceAll('href="#', 'href="/#').replace('href="./"', 'href="/"');
+const install = homePart(/<a class="install"[^]*?<\/a>/);
+const footer = homePart(/<footer class="footer[^]*?<\/footer>/)
+  .replace('href="#top"', 'href="/"');
+const items = guides.map(g => `        <li><a href="/${g.slug}">${escape(g.label)} <span aria-hidden="true">→</span></a></li>`);
+const directory = `    <section class="guide-index wrap" id="guides" aria-labelledby="guides-title">
+      <div class="section-heading"><h2 id="guides-title">Viterbi guides</h2></div>
+      <ul>
+${items.join('\n')}
+      </ul>
+    </section>`;
+
+function visual(g) {
+  if (g.art === 'loop') {
+    return `<figure class="guide-art">
+          <video id="editor-loop" muted playsinline loop preload="none" width="1280" height="720"
+            poster="/media/editor-detail-poster.webp" data-src="/media/editor-detail-zoom.mp4" aria-label="${escape(g.alt)}"></video>
+          <button type="button" id="motion-toggle" class="motion-toggle" aria-controls="editor-loop" aria-label="Play animation" hidden><span aria-hidden="true"></span></button>
+        </figure>`;
+  }
+  let example, action, reverse;
+  if (g.art === 'plan' || g.art === 'fraction') {
+    example = read(g.art + '.svg').trim().replace('<!-- description -->', escape(g.alt));
+    [action, reverse] = g.art === 'plan' ? ['Show layout B', 'Show layout A'] : ['Edit the fraction', 'Reset the fraction'];
+  } else {
+    const library = g.art === 'library';
+    const height = ['pdf-dock', 'library'].includes(g.art) ? 1000 : 800;
+    const path = '/media/features/' + g.art;
+    const src = library ? '/media/library.webp' : path + '-1600.webp';
+    const srcset = library ? '' : `srcset="${path}-768.webp 768w, ${src} 1600w" sizes="(max-width: 800px) 92vw, (min-width: 1500px) 750px, 50vw"`;
+    example = `<img src="${src}" ${srcset} width="1600" height="${height}" alt="${escape(g.alt)}"
+              style="transform-origin: ${g.focus[0]}% ${g.focus[1]}%" fetchpriority="high">`;
+    [action, reverse] = ['Zoom in', 'Full view'];
+  }
+  return `<figure class="guide-art">
+          <div id="example">${example}</div>
+          <button type="button" class="detail-button" aria-controls="example" data-reset="${reverse}" hidden>${action}</button>
+        </figure>`;
+}
+
+function guidePage(g) {
+  const canonical = origin + '/' + g.slug;
+  const title = escape(g.title);
+  const description = escape(g.description);
+  const heading = escape(g.headline).replace(escape(g.accent), '<span>' + escape(g.accent) + '</span>');
+  const picture = g.focus ? (g.art === 'library' ? 'library.webp' : 'features/' + g.art + '-1600.webp')
+    : g.art === 'loop' ? 'editor-detail-poster.webp' : 'canvas-share.jpg';
+  const script = g.art === 'loop' ? 'showcase.js' : 'guides.js';
+  const steps = g.steps.map(s => `          <li><h3>${escape(s.title)}</h3><p>${escape(s.body)}</p></li>`);
+  const questions = g.faq.map(f => `          <details><summary>${escape(f.question)}</summary><p>${escape(f.answer)}</p></details>`);
+  const source = g.source ? `
+          <a class="guide-link" href="${escape(g.source.url)}">${escape(g.source.label)} <span aria-hidden="true">↗</span></a>` : '';
+  return `<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>${title}</title>
+  <meta name="description" content="${description}">
+  <link rel="canonical" href="${canonical}">
+  <meta name="theme-color" content="#0d192e">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="${title}">
+  <meta property="og:description" content="${description}">
+  <meta property="og:url" content="${canonical}">
+  <meta property="og:image" content="${origin}/media/${picture}">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/media/app-icon.webp" type="image/webp">
+  <link rel="preload" href="/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/theme.css">
+  <link rel="stylesheet" href="/notebook.css">
+  <link rel="stylesheet" href="/guides.css">
+  <script src="/${script}" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  ${header}
+  <main id="main">
+    <section class="hero" aria-labelledby="guide-title">
+      <div class="guide-intro wrap">
+        <div class="guide-copy">
+          <a class="guide-back" href="/#guides"><span aria-hidden="true">←</span> All guides</a>
+          <h1 id="guide-title">${heading}</h1>
+          <p>${escape(g.lead)}</p>
+          ${install}
+        </div>
+        ${visual(g)}
+      </div>
+    </section>
+    <section class="lesson wrap" aria-labelledby="exercise">
+      <h2 id="exercise">${escape(g.exercise)}</h2>
+      <ol>
+${steps.join('\n')}
+      </ol>
+    </section>
+    <section class="questions wrap" aria-labelledby="faq">
+      <h2 id="faq">Common questions</h2>
+      <div>
+${questions.join('\n')}${source}
+      </div>
+    </section>
+    <nav class="next-guides wrap" aria-label="Related guides">
+      <a class="guide-link" href="/#guides"><span aria-hidden="true">←</span> All guides</a>
+      <a class="guide-link" href="/${g.next.slug}">${escape(g.next.label)} <span aria-hidden="true">→</span></a>
+    </nav>
+  </main>
+  ${footer}
+</body>
+</html>
+`;
+}
+
+assert.equal(new Set(guides.map(g => g.slug)).size, guides.length, 'Duplicate guide path');
+for (const [i, g] of guides.entries()) {
+  assert.match(g.slug, /^[a-z0-9]+(-[a-z0-9]+)*$/);
+  assert.ok(g.headline.includes(g.accent) && g.faq.length && g.steps.length);
+  const next = guides[(i + 1) % guides.length];
+  publish(g.slug + '.html', guidePage({...g, next}));
+}
+const block = /    <!-- Guide index -->[^]*?    <!-- End guide index -->/;
+assert.match(home, block);
+publish('index.html', home.replace(block, '    <!-- Guide index -->\n' + directory + '\n    <!-- End guide index -->'));
+const paths = ['', ...guides.map(g => g.slug), 'ink-lab', 'privacy'];
+publish('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${paths.map(slug => `  <url><loc>${origin}/${slug}</loc></url>`).join('\n')}
+</urlset>
+`);
+console.log(`${check ? 'Checked' : 'Built'} ${guides.length} guides and ${paths.length} sitemap entries.`);

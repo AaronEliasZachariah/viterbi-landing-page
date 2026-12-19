@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A Concepts alternative for Android notes | Viterbi</title>
+  <meta name="description" content="Compare Concepts and Viterbi for Android. Sketch a room by hand, move ideas with the lasso and use layers to separate rough notes from the plan.">
+  <link rel="canonical" href="https://viterbi.aeliasz.com/concepts-alternative">
+  <meta name="theme-color" content="#0d192e">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="A Concepts alternative for Android notes | Viterbi">
+  <meta property="og:description" content="Compare Concepts and Viterbi for Android. Sketch a room by hand, move ideas with the lasso and use layers to separate rough notes from the plan.">
+  <meta property="og:url" content="https://viterbi.aeliasz.com/concepts-alternative">
+  <meta property="og:image" content="https://viterbi.aeliasz.com/media/canvas-share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/media/app-icon.webp" type="image/webp">
+  <link rel="preload" href="/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/theme.css">
+  <link rel="stylesheet" href="/notebook.css">
+  <link rel="stylesheet" href="/guides.css">
+  <script src="/guides.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="mast wrap" id="top">
+    <a href="/" class="brand"><img src="media/app-icon.webp" width="34" height="34" alt="">Viterbi</a>
+    <nav aria-label="Main navigation"><a href="/#canvas">Features</a><a href="/#guides">Guides</a><a href="/#community">Reviews</a></nav>
+    <a class="discord-link" href="https://discord.gg/mxqJMxgtPg" aria-label="Join the Discord community"><img src="media/discord.svg" width="22" height="22" alt=""><span>Join Discord</span></a>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="guide-title">
+      <div class="guide-intro wrap">
+        <div class="guide-copy">
+          <a class="guide-back" href="/#guides"><span aria-hidden="true">←</span> All guides</a>
+          <h1 id="guide-title">Sketch a floor plan <span>freehand</span></h1>
+          <p>For measured drawings, Concepts has tools for scale and dimensions. If you want a place to sketch layouts, move furniture around and jot down decisions, try Viterbi on Android.</p>
+          <a class="install" href="https://play.google.com/store/apps/details?id=com.viterbi"><img src="media/google-play.svg" width="21" height="23" alt="">Get it on Google Play</a>
+        </div>
+        <figure class="guide-art">
+          <div id="example"><svg viewBox="0 0 720 440" role="img" aria-labelledby="plan-title" xmlns="http://www.w3.org/2000/svg">
+  <title id="plan-title">In layout A the desk faces the left wall. In layout B it faces the window. Both leave space for the door to swing open.</title>
+  <defs>
+    <pattern id="paper" width="20" height="20" patternUnits="userSpaceOnUse">
+      <rect width="20" height="20" fill="#eff6ff"/>
+      <path d="M20 0H0V20" stroke="#bfd6ee" fill="none"/>
+    </pattern>
+    <g id="desk" stroke="#165eb7" fill="#cfe2ff" stroke-width="3">
+      <rect width="151" height="65" rx="3"/>
+      <path d="M15 14h64v9H15zM97 21l30-6 7 32-30 6z" fill="#eff6ff"/>
+      <path d="M17 38h59v16H17zM95 42a5 7 0 1 1-10 0 5 7 0 1 1 10 0" fill="#eff6ff" stroke-width="2"/>
+      <rect x="48" y="79" width="55" height="47" rx="12"/>
+      <path d="M43 122Q75 137 108 122" stroke-width="7" fill="none"/>
+    </g>
+  </defs>
+  <rect width="720" height="440" fill="url(#paper)"/>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <g fill="none" stroke="#1d3559">
+      <path d="M310 361H126V60H594V361H405" stroke-width="9"/>
+      <path d="M190 59H329" stroke="#eff6ff" stroke-width="13"/>
+      <path d="M190 55H329M190 64H329M260 55V64" stroke="#397fc1" stroke-width="3"/>
+      <path d="M310 359V264" stroke-width="4"/>
+      <path d="M310 264a95 95 0 0 1 95 95" stroke-dasharray="5 6" stroke-width="2"/>
+      <g fill="#dce7f4" stroke-width="2">
+        <rect x="443" y="90" width="121" height="204" rx="8"/>
+        <rect x="461" y="100" width="85" height="38" rx="10" fill="#fff"/>
+        <path d="M443 153h121m-121 12h121"/>
+        <rect x="464" y="310" width="110" height="36" rx="3"/>
+        <path d="M520 310v36M160 82v210"/>
+        <circle cx="160" cy="314" r="24"/>
+        <circle cx="160" cy="314" r="10"/>
+      </g>
+    </g>
+    <use class="original" href="#desk" transform="translate(199 242) rotate(-90)"/>
+    <use class="changed" href="#desk" transform="translate(182 82)"/>
+  </g>
+  <g font-family="Jakarta, sans-serif" font-size="18" font-weight="680" text-anchor="middle" fill="#1d3559">
+    <text x="259" y="36">Window</text>
+    <text x="357" y="395">Door</text>
+    <text x="504" y="226">Bed</text>
+  </g>
+</svg></div>
+          <button type="button" class="detail-button" aria-controls="example" data-reset="Show layout A" hidden>Show layout B</button>
+        </figure>
+      </div>
+    </section>
+    <section class="lesson wrap" aria-labelledby="exercise">
+      <h2 id="exercise">Compare two room layouts</h2>
+      <ol>
+          <li><h3>Draw the fixed features</h3><p>Sketch a room from above. Mark the doors, windows and power points, leaving space outside the walls for notes. Open Layers, name the layer Room and lock it so you can move a chair without accidentally moving the wall.</p></li>
+          <li><h3>Try a second layout</h3><p>Add a layer for furniture and tap its name to focus it. Draw a desk and a chair. Duplicate that layer and hide the original. On the copy, circle the desk with the lasso and drag it towards a window.</p></li>
+          <li><h3>Compare the two ideas</h3><p>Switch between the furniture layers using the eye icons. Check where you can walk and where the door swings. Keep your preferred layout visible and write the next question beside the plan, such as whether a cable will reach the socket.</p></li>
+      </ol>
+    </section>
+    <section class="questions wrap" aria-labelledby="faq">
+      <h2 id="faq">Common questions</h2>
+      <div>
+          <details><summary>Which app should I use for a floor plan?</summary><p>Use Concepts if you need to set a drawing scale and read real measurements from your lines. Use Viterbi for a freehand layout with handwritten dimensions you measured separately. Check actual clearances before ordering furniture.</p></details>
+          <details><summary>How can I share one layout and keep both?</summary><p>Hide the unused furniture layer before exporting a PNG or PDF. Keep a separate editable copy with Export → Backup → Save backup. The .viterbi file includes your hidden layers, so you can revisit either arrangement later.</p></details>
+          <a class="guide-link" href="https://concepts.app/en/manual/precision-tools">Precision tools in the Concepts manual <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+    <nav class="next-guides wrap" aria-label="Related guides">
+      <a class="guide-link" href="/#guides"><span aria-hidden="true">←</span> All guides</a>
+      <a class="guide-link" href="/infinite-zoom">Infinite zoom <span aria-hidden="true">→</span></a>
+    </nav>
+  </main>
+  <footer class="footer wrap" id="creator">
+    <a class="brand" href="/"><img src="media/app-icon.webp" width="27" height="27" alt="">Viterbi</a>
+    <a href="https://aeliasz.com/projects/viterbi/">Aaron Elias Zachariah</a>
+    <a href="ink-lab">Ink demo</a>
+    <a href="mailto:contact@aeliasz.com">Contact</a>
+    <a href="privacy">Privacy policy</a>
+  </footer>
+</body>
+</html>

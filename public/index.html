@@ -3,45 +3,46 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Viterbi Ink: True Infinite Canvas</title>
-  <meta name="description" content="Draw, take handwritten notes and mark up PDFs on an infinite Android canvas.">
+  <title>Viterbi: Infinite Canvas Notes</title>
+  <meta name="description" content="Take handwritten notes, sketch and mark up PDFs on an infinite canvas for Android. Viterbi keeps your vector ink sharp as you zoom.">
   <meta name="theme-color" content="#0d192e">
   <link rel="canonical" href="https://viterbi.aeliasz.com/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Viterbi Ink: True Infinite Canvas">
-  <meta property="og:description" content="An infinite canvas for handwritten notes, drawings and PDFs on Android.">
+  <meta property="og:title" content="Viterbi: Infinite Canvas Notes">
+  <meta property="og:description" content="Take handwritten notes, sketch and mark up PDFs on an infinite canvas for Android. Viterbi keeps your vector ink sharp as you zoom.">
   <meta property="og:url" content="https://viterbi.aeliasz.com/">
   <meta property="og:image" content="https://viterbi.aeliasz.com/media/canvas-share.jpg">
-  <meta property="og:image:alt" content="A handwritten deep-learning mind map on the infinite canvas in Viterbi Ink.">
+  <meta property="og:image:alt" content="A handwritten deep-learning mind map on the infinite canvas in Viterbi.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="media/app-icon.webp" type="image/webp">
   <link rel="preload" href="fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="theme.css">
   <link rel="stylesheet" href="notebook.css">
   <link rel="stylesheet" href="gallery.css">
+  <link rel="stylesheet" href="guides.css">
   <script defer src="showcase.js"></script>
   <script defer src="gallery.js"></script>
 </head>
 <body>
   <a href="#main" class="skip">Skip to content</a>
   <header class="mast wrap" id="top">
-    <a href="./" class="brand"><img src="media/app-icon.webp" width="34" height="34" alt="">Viterbi Ink</a>
-    <nav aria-label="Main navigation"><a href="#canvas">Features</a><a href="#community">Reviews</a></nav>
+    <a href="./" class="brand"><img src="media/app-icon.webp" width="34" height="34" alt="">Viterbi</a>
+    <nav aria-label="Main navigation"><a href="#canvas">Features</a><a href="#guides">Guides</a><a href="#community">Reviews</a></nav>
     <a class="discord-link" href="https://discord.gg/mxqJMxgtPg" aria-label="Join the Discord community"><img src="media/discord.svg" width="22" height="22" alt=""><span>Join Discord</span></a>
   </header>
   <main id="main">
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-layout wrap">
         <div class="hero-copy">
-          <h1 id="hero-title">True <br><span>Infinite Canvas</span></h1>
-          <p>Draw, take notes and mark up PDFs on Android.</p>
+          <h1 id="hero-title"><span>Infinite Canvas</span> <br>for Android</h1>
+          <p>Take handwritten notes beside a PDF or draw directly on the page.</p>
           <div class="hero-actions">
             <a class="install" href="https://play.google.com/store/apps/details?id=com.viterbi"><img src="media/google-play.svg" width="21" height="23" alt="">Get it on Google Play</a>
             <button type="button" id="motion-toggle" class="motion-toggle" aria-controls="editor-loop" aria-label="Play animation" hidden><span aria-hidden="true"></span></button>
           </div>
         </div>
         <div class="hero-screen">
-          <video id="editor-loop" autoplay muted loop playsinline preload="none" poster="media/editor-detail-poster.webp" data-src="media/editor-detail-zoom.mp4" aria-label="Infinite zoom into a ringed planet, an ice moon, a crater glasshouse and a dewdrop, then smoothly back out to the starting view in Viterbi Ink’s dark theme"></video>
+          <video id="editor-loop" autoplay muted loop playsinline preload="none" poster="media/editor-detail-poster.webp" data-src="media/editor-detail-zoom.mp4" aria-label="Infinite zoom into a ringed planet, an ice moon, a crater glasshouse and a dewdrop, then smoothly back out to the starting view in Viterbi’s dark theme"></video>
         </div>
       </div>
     </section>
@@ -49,8 +50,8 @@
       <img src="media/features/canvas-768.webp" srcset="media/features/canvas-768.webp 768w, media/features/canvas-1600.webp 1600w" sizes="(min-width: 1500px) 860px, (min-width: 760px) 58vw, 92vw" width="1600" height="800" loading="lazy" alt="A tablet and stylus beside a branching, colour-coded mind map of deep learning.">
       <div class="feature-copy">
         <h2 id="canvas-title">Infinite Zoom</h2>
-        <p>The only app with a truly infinite canvas. Many apps claim an infinite canvas but don't have infinite zoom. Viterbi lets you keep zooming in or out without limit.</p>
-        <p>Map a whole subject by hand. Lasso a branch to move it, zoom in to write an equation and zoom out to see how the ideas connect.</p>
+        <p>Map a whole subject by hand. Zoom in to write an equation, then zoom out to see how the ideas connect. Save both views as bookmarks so you can jump between them.</p>
+        <p><a class="guide-link" href="/infinite-zoom">Try a zoom drawing <span aria-hidden="true">→</span></a></p>
       </div>
     </section>
     <section class="showcase wrap" id="gallery" data-gallery aria-labelledby="pdf-title">
@@ -65,7 +66,7 @@
       </div>
       <div class="gallery-track" id="features-track" tabindex="0" role="region" aria-label="PDF features" aria-roledescription="carousel">
         <figure class="story-scene">
-          <img src="media/features/pdf-dock-768.webp" srcset="media/features/pdf-dock-768.webp 768w, media/features/pdf-dock-1600.webp 1600w" sizes="(min-width: 1500px) 860px, (min-width: 760px) 58vw, 92vw" width="1600" height="1000" loading="lazy" alt="A PDF page on gradient descent docked beside handwritten backpropagation notes in Viterbi Ink.">
+          <img src="media/features/pdf-dock-768.webp" srcset="media/features/pdf-dock-768.webp 768w, media/features/pdf-dock-1600.webp 1600w" sizes="(min-width: 1500px) 860px, (min-width: 760px) 58vw, 92vw" width="1600" height="1000" loading="lazy" alt="A PDF page on gradient descent docked beside handwritten backpropagation notes in Viterbi.">
           <figcaption>
             <h3>Read beside your notes</h3>
             <p>Dock a paper beside the infinite canvas. Keep the equation in view while you work through the steps in your own handwriting.</p>
@@ -92,12 +93,27 @@
       <span class="gallery-status" role="status"></span>
     </section>
     <section class="showcase wrap feature" id="colour" aria-labelledby="colour-title">
-      <img src="media/features/eyes-768.webp" srcset="media/features/eyes-768.webp 768w, media/features/eyes-1600.webp 1600w" sizes="(min-width: 1500px) 860px, (min-width: 760px) 58vw, 92vw" width="1600" height="800" loading="lazy" alt="A close drawing of two eyes on the Viterbi Ink canvas, with the colour wheel open and a stylus at the eyelid.">
+      <img src="media/features/eyes-768.webp" srcset="media/features/eyes-768.webp 768w, media/features/eyes-1600.webp 1600w" sizes="(min-width: 1500px) 860px, (min-width: 760px) 58vw, 92vw" width="1600" height="800" loading="lazy" alt="A close drawing of two eyes on the Viterbi canvas, with the colour wheel open and a stylus at the eyelid.">
       <div class="feature-copy">
         <h2 id="colour-title">Build your colour palette</h2>
         <p>Pick a swatch from the wheel, sample existing ink with the eyedropper or enter a hex code. Keep your favourite colours together for the next stroke.</p>
       </div>
     </section>
+    <!-- Guide index -->
+    <section class="guide-index wrap" id="guides" aria-labelledby="guides-title">
+      <div class="section-heading"><h2 id="guides-title">Viterbi guides</h2></div>
+      <ul>
+        <li><a href="/infinite-canvas-android">Infinite canvas for Android <span aria-hidden="true">→</span></a></li>
+        <li><a href="/s-pen-notes">S Pen notes on Galaxy Tab <span aria-hidden="true">→</span></a></li>
+        <li><a href="/pdf-annotation">PDF annotation <span aria-hidden="true">→</span></a></li>
+        <li><a href="/offline-note-taking">Offline notes and backups <span aria-hidden="true">→</span></a></li>
+        <li><a href="/endless-paper-android-alternative">Endless Paper alternative <span aria-hidden="true">→</span></a></li>
+        <li><a href="/concepts-alternative">Concepts alternative <span aria-hidden="true">→</span></a></li>
+        <li><a href="/infinite-zoom">Infinite zoom <span aria-hidden="true">→</span></a></li>
+        <li><a href="/vector-handwriting">Vector handwriting <span aria-hidden="true">→</span></a></li>
+      </ul>
+    </section>
+    <!-- End guide index -->
     <section class="community wrap" id="community" aria-labelledby="reviews-title">
       <div class="section-heading">
         <h2 id="reviews-title">Community reviews</h2>
@@ -218,9 +234,9 @@
     </section>
   </main>
   <footer class="footer wrap" id="creator">
-    <a class="brand" href="#top"><img src="media/app-icon.webp" width="27" height="27" alt="">Viterbi Ink</a>
+    <a class="brand" href="#top"><img src="media/app-icon.webp" width="27" height="27" alt="">Viterbi</a>
     <a href="https://aeliasz.com/projects/viterbi/">Aaron Elias Zachariah</a>
-    <a href="ink-lab.html">Ink demo</a>
+    <a href="ink-lab">Ink demo</a>
     <a href="mailto:contact@aeliasz.com">Contact</a>
     <a href="privacy">Privacy policy</a>
   </footer>

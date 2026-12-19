@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vector handwriting on Android tablets | Viterbi</title>
+  <meta name="description" content="See how vector ink keeps handwriting sharp as you zoom. Edit a handwritten equation, share a close-up and keep the original strokes in a Viterbi backup.">
+  <link rel="canonical" href="https://viterbi.aeliasz.com/vector-handwriting">
+  <meta name="theme-color" content="#0d192e">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Vector handwriting on Android tablets | Viterbi">
+  <meta property="og:description" content="See how vector ink keeps handwriting sharp as you zoom. Edit a handwritten equation, share a close-up and keep the original strokes in a Viterbi backup.">
+  <meta property="og:url" content="https://viterbi.aeliasz.com/vector-handwriting">
+  <meta property="og:image" content="https://viterbi.aeliasz.com/media/canvas-share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/media/app-icon.webp" type="image/webp">
+  <link rel="preload" href="/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/theme.css">
+  <link rel="stylesheet" href="/notebook.css">
+  <link rel="stylesheet" href="/guides.css">
+  <script src="/guides.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="mast wrap" id="top">
+    <a href="/" class="brand"><img src="media/app-icon.webp" width="34" height="34" alt="">Viterbi</a>
+    <nav aria-label="Main navigation"><a href="/#canvas">Features</a><a href="/#guides">Guides</a><a href="/#community">Reviews</a></nav>
+    <a class="discord-link" href="https://discord.gg/mxqJMxgtPg" aria-label="Join the Discord community"><img src="media/discord.svg" width="22" height="22" alt=""><span>Join Discord</span></a>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="guide-title">
+      <div class="guide-intro wrap">
+        <div class="guide-copy">
+          <a class="guide-back" href="/#guides"><span aria-hidden="true">←</span> All guides</a>
+          <h1 id="guide-title">Keep your <span>handwriting</span> sharp as you zoom</h1>
+          <p>Viterbi saves your handwriting as strokes it can redraw at different sizes. Try writing a fraction and editing its numerator to see what that means for your notes.</p>
+          <a class="install" href="https://play.google.com/store/apps/details?id=com.viterbi"><img src="media/google-play.svg" width="21" height="23" alt="">Get it on Google Play</a>
+        </div>
+        <figure class="guide-art">
+          <div id="example"><svg viewBox="0 0 720 440" role="img" aria-labelledby="fraction-title" xmlns="http://www.w3.org/2000/svg">
+  <title id="fraction-title">The fraction three eighths in blue ink. Editing shifts the three left and adds two to the numerator.</title>
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <rect width="32" height="32" fill="#152843"/>
+      <path d="M32 0H0V32" stroke="#314865" fill="none"/>
+    </pattern>
+  </defs>
+  <rect width="720" height="440" fill="url(#grid)"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M216 224Q354 217 502 220" stroke="#f4f8ff" stroke-width="7"/>
+    <path d="M370 311C316 291 332 247 367 254C412 260 379 301 350 316C319 336 330 375 365 372C417 367 395 323 370 311" stroke="#9dc9ff" stroke-width="9"/>
+    <g class="numerator">
+      <path d="M329 88Q348 67 375 75C412 91 368 124 349 128C377 120 401 137 387 165Q367 198 324 174" stroke="#9dc9ff" stroke-width="9"/>
+      <path d="M341 45C254 59 271 212 356 204C469 197 437 32 346 49" stroke="#ffba75" stroke-width="3" stroke-dasharray="7 10"/>
+    </g>
+    <g class="changed" stroke="#a7e7c7" stroke-width="8">
+      <path d="M336 129L385 126M361 99L358 154M423 95C433 56 501 73 477 116Q470 129 417 181Q446 177 486 179"/>
+    </g>
+    <g class="original" stroke="#ffba75" stroke-width="3">
+      <path d="M275 128Q205 121 199 166M187 146L198 166L216 151"/>
+    </g>
+  </g>
+</svg></div>
+          <button type="button" class="detail-button" aria-controls="example" data-reset="Reset the fraction" hidden>Edit the fraction</button>
+        </figure>
+      </div>
+    </section>
+    <section class="lesson wrap" aria-labelledby="exercise">
+      <h2 id="exercise">Edit a handwritten equation</h2>
+      <ol>
+          <li><h3>Write a fraction</h3><p>Write 3 over 8 with a fraction bar between them. Leave a little space above the bar. Spread two fingers over the 3 until its curves fill your screen. Follow the edge of the stroke as Viterbi redraws it at the larger size.</p></li>
+          <li><h3>Move the numerator</h3><p>Zoom back until you can see the whole fraction. Choose the lasso and trace a loop around just the 3. Drag it to the left, then write + 2 beside it. Lengthen the fraction bar if you need more room.</p></li>
+          <li><h3>Share just the equation</h3><p>Frame the finished expression on screen. Open Export, choose PNG and select Current region. Open the saved image and zoom into the same curve. Once you can see individual pixels, switch back to the original ink in Viterbi and compare.</p></li>
+      </ol>
+    </section>
+    <section class="questions wrap" aria-labelledby="faq">
+      <h2 id="faq">Common questions</h2>
+      <div>
+          <details><summary>Will a PDF keep my handwriting editable?</summary><p>Viterbi renders the drawing as an image inside the exported PDF. For an editable copy, choose Export → Backup → Save backup. Open the .viterbi file in Viterbi to keep working with individual strokes, layers and bookmarks.</p></details>
+          <details><summary>Can I sharpen a photo of handwritten notes?</summary><p>A photo keeps the resolution of the original camera image. If a symbol looks blurry, zoom in and trace it with your pen on a separate layer. The new ink stays sharp as you enlarge it.</p></details>
+      </div>
+    </section>
+    <nav class="next-guides wrap" aria-label="Related guides">
+      <a class="guide-link" href="/#guides"><span aria-hidden="true">←</span> All guides</a>
+      <a class="guide-link" href="/infinite-canvas-android">Infinite canvas for Android <span aria-hidden="true">→</span></a>
+    </nav>
+  </main>
+  <footer class="footer wrap" id="creator">
+    <a class="brand" href="/"><img src="media/app-icon.webp" width="27" height="27" alt="">Viterbi</a>
+    <a href="https://aeliasz.com/projects/viterbi/">Aaron Elias Zachariah</a>
+    <a href="ink-lab">Ink demo</a>
+    <a href="mailto:contact@aeliasz.com">Contact</a>
+    <a href="privacy">Privacy policy</a>
+  </footer>
+</body>
+</html>

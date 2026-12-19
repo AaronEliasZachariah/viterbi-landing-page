@@ -1,0 +1,74 @@
+"""Run python guides/verify.py for static checks, or add --live to check deployed routes."""
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.parse import urljoin, urlsplit
+from urllib.request import Request, urlopen
+from urllib.robotparser import RobotFileParser
+from xml.etree import ElementTree
+import sys
+
+ROOT = Path(__file__).resolve().parent.parent / "public"
+HOST = "https://viterbi.aeliasz.com"
+AGENT = "OAI-SearchBot"
+LIVE = "--live" in sys.argv
+
+
+def load(route):
+    if not LIVE:
+        name = route[1:] or "index"
+        return (ROOT / (name if "." in name else name + ".html")).read_text(encoding="utf-8")
+    url = HOST + route
+    # This simulates a user-agent string. Only provider logs can confirm a verified bot visit.
+    req = Request(url, headers={"User-Agent": "Mozilla/5.0 (compatible; OAI-SearchBot/1.4; +https://openai.com/searchbot)"})
+    with urlopen(req, timeout=15) as response:
+        assert response.status == 200 and response.url == url, (url, response.url)
+        assert "noindex" not in response.headers.get("X-Robots-Tag", "").lower(), url
+        assert response.headers.get("cf-mitigated") != "challenge", url
+        return response.read().decode("utf-8")
+
+
+class Page(HTMLParser):
+    def __init__(self, route):
+        super().__init__()
+        self.route = route
+        self.tags = []
+        self.feed(load(route))
+
+    def handle_starttag(self, tag, attrs):
+        self.tags.append((tag, dict(attrs)))
+
+    def values(self, kind, key, **filters):
+        return [attrs.get(key) for tag, attrs in self.tags if tag == kind and filters.items() <= attrs.items()]
+
+
+robots = RobotFileParser()
+robots.parse(load("/robots.txt").splitlines())
+assert HOST + "/sitemap.xml" in (robots.site_maps() or [])
+sitemap = ElementTree.fromstring(load("/sitemap.xml"))
+urls = [loc.text for loc in sitemap.findall("{*}url/{*}loc")]
+expected = {HOST + "/" + ("" if f.stem == "index" else f.stem) for f in ROOT.glob("*.html")}
+assert len(urls) == len(expected) and set(urls) == expected, set(urls) ^ expected
+pages = {}
+for url in urls:
+    assert robots.can_fetch(AGENT, url), url
+    page = Page(urlsplit(url).path)
+    assert page.values("link", "href", rel="canonical") == [url], url
+    assert len(page.values("h1", "id")) == 1, url
+    assert all("noindex" not in v.lower() for v in page.values("meta", "content", name="robots")), url
+    assert any(page.values("meta", "content", name="description")), url
+    pages[url] = page
+
+for url, page in pages.items():
+    for href in page.values("a", "href"):
+        target, _, fragment = urljoin(url, href).partition("#")
+        if not target.startswith(HOST + "/"):
+            continue
+        assert target in pages, (url, href)
+        if fragment:
+            assert any(attrs.get("id") == fragment for _, attrs in pages[target].tags), (url, href)
+    if page.route not in ("/", "/privacy", "/ink-lab"):
+        assert page.route in pages[HOST + "/"].values("a", "href"), url
+        assert "https://play.google.com/store/apps/details?id=com.viterbi" in page.values("a", "href"), url
+        assert page.values("meta", "content", property="og:url") == [url], url
+
+print("Live" if LIVE else "Local", len(pages), "pages passed sitemap, robots, canonical and link checks.")

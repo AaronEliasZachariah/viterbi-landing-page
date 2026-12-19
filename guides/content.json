@@ -1,0 +1,318 @@
+[
+  {
+    "slug": "infinite-canvas-android",
+    "title": "Infinite canvas notes and mind maps on Android | Viterbi",
+    "description": "Handwrite a mind map on an infinite Android canvas. Branch out in any direction, add detail inside a sketch and bookmark views to revisit later.",
+    "headline": "Build a mind map on an infinite canvas",
+    "lead": "Start with one question in the middle of your Android tablet. In Viterbi, each branch can grow into a sketch, a worked example or a whole set of handwritten notes.",
+    "steps": [
+      {
+        "title": "Sketch the big picture",
+        "body": "In the library, tap the plus button and choose New canvas. Write “How does a city move?” in the centre. Draw three branches for trains, bikes and walking. Drag with two fingers to make room for the next branch."
+      },
+      {
+        "title": "Save the overview",
+        "body": "Pinch in until you can see the whole map. Open Bookmarks, tap Save this view and name it “City overview”. A bookmark remembers the position, zoom and angle, so you can return to this exact view after adding detail."
+      },
+      {
+        "title": "Follow one branch",
+        "body": "Spread two fingers over the train branch. Sketch a station and label its entrances, then save a second view called “Station”. Tap City overview in Bookmarks to see how the station fits into the wider transport network."
+      }
+    ],
+    "faq": [
+      {
+        "question": "How do I get back if I forget to save a view?",
+        "answer": "Open Bookmarks and look under recent views for places where you drew. If you started your map in the centre, choose Origin to return to the starting point of the canvas."
+      },
+      {
+        "question": "Can I write on separate sheets too?",
+        "answer": "Yes. Tap the plus button in the library and choose New document for fixed pages. That works well for an assignment you plan to print. Keep the mind map on its own canvas for planning."
+      }
+    ],
+    "label": "Infinite canvas for Android",
+    "accent": "mind map",
+    "exercise": "Map a subject by hand",
+    "art": "canvas",
+    "alt": "A handwritten mind map of deep learning topics branching out across a tablet.",
+    "focus": [
+      49,
+      52
+    ]
+  },
+  {
+    "slug": "s-pen-notes",
+    "title": "Handwritten S Pen notes on Samsung Galaxy Tab | Viterbi",
+    "description": "Set up Viterbi for handwriting on a Samsung Galaxy Tab. Use your S Pen to write, a finger to pan and the pen button to erase or select notes.",
+    "headline": "Set up your S Pen for handwriting",
+    "lead": "On a compatible Samsung Galaxy Tab, you can move the canvas with a finger and keep your S Pen ready to write. Try these settings on a few lines of notes.",
+    "steps": [
+      {
+        "title": "Give each hand a job",
+        "body": "Open a canvas and go to Settings, then Touch & pen. Set Single finger to Pan. Write a line with the S Pen, lift the tip and drag a finger to bring fresh space under your writing hand."
+      },
+      {
+        "title": "Try a lighter touch",
+        "body": "Select the classic pen. In Touch & pen, turn on Pressure sensitivity and adjust Amount. Write the same word twice, first lightly and then with a firmer touch. Lower Amount if the thicker strokes close up the loops in your letters."
+      },
+      {
+        "title": "Erase with the side button",
+        "body": "In Settings, open Gestures and set Stylus side button to Erase. Hold the button before the tip touches the screen, then stroke over the mistake. Lift the pen and release the button. Write the correction with your next stroke."
+      }
+    ],
+    "faq": [
+      {
+        "question": "Can the S Pen button move a line of writing?",
+        "answer": "Set Stylus side button to Lasso select. Hold it as you draw around the line, lift the pen and release the button. Drag the selection to its new position on the canvas."
+      },
+      {
+        "question": "Can I keep my fingers from drawing?",
+        "answer": "Yes. In Touch & pen, set Single finger to Pan or Off. You can still drag with two fingers to move around the canvas and pinch to zoom. Your S Pen keeps using the selected tool."
+      }
+    ],
+    "label": "S Pen notes on Galaxy Tab",
+    "accent": "S Pen",
+    "exercise": "Adjust your pen and touch settings",
+    "art": "diagrams",
+    "alt": "A stylus beside handwritten notes, arrows and extracts from research papers on a tablet.",
+    "focus": [
+      53,
+      63
+    ]
+  },
+  {
+    "slug": "pdf-annotation",
+    "title": "Annotate PDFs beside handwritten Android notes | Viterbi",
+    "description": "Open lecture slides beside an infinite canvas on Android. Write on a PDF, clip a diagram into your notes and jump back to the original slide.",
+    "headline": "Write beside your lecture slides",
+    "lead": "Keep a PDF open on one side of your Android tablet and work through a problem on the other. Viterbi lets you bring just the diagram you need into your notes.",
+    "steps": [
+      {
+        "title": "Open the lecture PDF",
+        "body": "On a canvas, open Document reader. Choose Import a new document… and pick your lecture PDF. If a previous file opens, tap Choose a different document first. Drag with two fingers in the reader to scroll to a diagram."
+      },
+      {
+        "title": "Mark up the slide",
+        "body": "Use your pen to circle the part of the diagram you want to explain. Write a short label on the slide. For a longer explanation, move to the canvas beside the reader and write out the reasoning there."
+      },
+      {
+        "title": "Keep the diagram nearby",
+        "body": "Tap Snapshot a region above the PDF. Use your pen to draw a box around the diagram, then drag the floating clip onto the canvas and release it beside your explanation. You can keep working there as the lecture moves on."
+      }
+    ],
+    "faq": [
+      {
+        "question": "How do I find the slide a diagram came from?",
+        "answer": "Select the PDF excerpt on its own and choose Go to in document. The reader takes you back to its source so you can check the surrounding text or look up a missing label."
+      },
+      {
+        "question": "Can I put full PDF pages on the canvas?",
+        "answer": "Yes. Open Insert, choose PDF / Word… and pick your file. Choose Pages on canvas to lay out the pages or Scrollable window to keep the slides together in one place."
+      }
+    ],
+    "label": "PDF annotation",
+    "accent": "lecture slides",
+    "exercise": "Study a PDF side by side",
+    "art": "pdf-dock",
+    "alt": "A PDF on gradient descent open beside handwritten notes on a dark grid.",
+    "focus": [
+      37,
+      70
+    ]
+  },
+  {
+    "slug": "offline-note-taking",
+    "title": "Offline Android notes without an account | Viterbi",
+    "description": "Take handwritten notes offline on Android without signing in. Learn where Viterbi saves your work and how to back up one canvas or your library.",
+    "headline": "Take notes offline without an account",
+    "lead": "Viterbi saves your notes on your Android device. You can write without signing in, work in aeroplane mode and keep an editable backup somewhere you choose.",
+    "steps": [
+      {
+        "title": "Prepare for the trip",
+        "body": "Download any reference PDFs you keep online before you leave. Open your canvas, import the files you need and try opening them in aeroplane mode. That gives you time to spot a missing file while you still have a connection."
+      },
+      {
+        "title": "Save one editable canvas",
+        "body": "Open the canvas and choose Export, then Backup. Tap Save backup and choose a location for the .viterbi file. It keeps your handwriting, layers, bookmarks and attached images and PDFs together, ready to edit on another Android device."
+      },
+      {
+        "title": "Back up your library",
+        "body": "From the library, open Settings and choose Backup All. Check the canvas count and estimated size, then tap Back up. Save the .viterbi-library archive somewhere you can reach if you lose the tablet, such as a USB drive."
+      }
+    ],
+    "faq": [
+      {
+        "question": "Do my notes sync between devices?",
+        "answer": "Your notes stay on the device where you made them. To move a copy, transfer the backup file to your other device. In the Viterbi library, tap the plus button, choose Open backup and select the file."
+      },
+      {
+        "question": "What should I save before uninstalling Viterbi?",
+        "answer": "Uninstalling removes the app’s local data. Save a library backup outside the app and check that you can find the file. Recordings are separate, so use Save to gallery for each video you want to keep."
+      }
+    ],
+    "label": "Offline notes and backups",
+    "accent": "offline",
+    "exercise": "Take your work with you",
+    "art": "library",
+    "alt": "The Viterbi library with folders, handwritten diagrams and recent canvases on an Android tablet.",
+    "focus": [
+      78,
+      56
+    ]
+  },
+  {
+    "slug": "endless-paper-android-alternative",
+    "title": "An Endless Paper alternative for Android | Viterbi",
+    "description": "Draw a city inside a window on your Android tablet. Use Viterbi’s deep zoom and bookmarks, and learn what you can bring over from Endless Paper.",
+    "headline": "Looking for Endless Paper on Android?",
+    "lead": "Endless Paper is designed for iPad. If you want to hide a second drawing inside the first on an Android tablet, try this window trick in Viterbi.",
+    "steps": [
+      {
+        "title": "Sketch a street",
+        "body": "Draw three houses on an infinite canvas. Give one a tall window with a broad empty pane. Frame the whole street on screen, open Bookmarks and choose Save this view. Name it Street so you can return to this exact framing."
+      },
+      {
+        "title": "Build a city inside",
+        "body": "Spread two fingers over the empty pane until its edges nearly fill your screen. Draw a skyline along the sill. Leave one tower a little taller than the rest, then add a tiny lit window near its roof."
+      },
+      {
+        "title": "Set up the reveal",
+        "body": "Save the skyline as a second bookmark called City. Tap Street to see the houses again. Hand the tablet to a friend and ask them to find the city. If they miss it, tap City to show them where to look."
+      }
+    ],
+    "faq": [
+      {
+        "question": "Can I bring an Endless Paper canvas into Viterbi?",
+        "answer": "Export a section from Endless Paper as a PDF or image and import it into Viterbi as a reference. You can draw over it. The original brush strokes and bookmarks stay in the Endless Paper document."
+      },
+      {
+        "question": "Should I switch if I already draw on iPad?",
+        "answer": "If you want to keep editing your original Endless Paper drawings with Apple Pencil, keep them on your iPad. Viterbi makes sense when you want to start a drawing on an Android device with a compatible pen."
+      }
+    ],
+    "source": {
+      "label": "Endless Paper user manual",
+      "url": "https://endlesspaper.app/manual/"
+    },
+    "label": "Endless Paper alternative",
+    "accent": "Endless Paper",
+    "exercise": "Hide a drawing inside a drawing",
+    "art": "zoom",
+    "alt": "A stylus adding detail to a flower inside a zoomed drawing of a greenhouse.",
+    "focus": [
+      56,
+      65
+    ]
+  },
+  {
+    "slug": "concepts-alternative",
+    "title": "A Concepts alternative for Android notes | Viterbi",
+    "description": "Compare Concepts and Viterbi for Android. Sketch a room by hand, move ideas with the lasso and use layers to separate rough notes from the plan.",
+    "headline": "Sketch a floor plan freehand",
+    "lead": "For measured drawings, Concepts has tools for scale and dimensions. If you want a place to sketch layouts, move furniture around and jot down decisions, try Viterbi on Android.",
+    "steps": [
+      {
+        "title": "Draw the fixed features",
+        "body": "Sketch a room from above. Mark the doors, windows and power points, leaving space outside the walls for notes. Open Layers, name the layer Room and lock it so you can move a chair without accidentally moving the wall."
+      },
+      {
+        "title": "Try a second layout",
+        "body": "Add a layer for furniture and tap its name to focus it. Draw a desk and a chair. Duplicate that layer and hide the original. On the copy, circle the desk with the lasso and drag it towards a window."
+      },
+      {
+        "title": "Compare the two ideas",
+        "body": "Switch between the furniture layers using the eye icons. Check where you can walk and where the door swings. Keep your preferred layout visible and write the next question beside the plan, such as whether a cable will reach the socket."
+      }
+    ],
+    "faq": [
+      {
+        "question": "Which app should I use for a floor plan?",
+        "answer": "Use Concepts if you need to set a drawing scale and read real measurements from your lines. Use Viterbi for a freehand layout with handwritten dimensions you measured separately. Check actual clearances before ordering furniture."
+      },
+      {
+        "question": "How can I share one layout and keep both?",
+        "answer": "Hide the unused furniture layer before exporting a PNG or PDF. Keep a separate editable copy with Export → Backup → Save backup. The .viterbi file includes your hidden layers, so you can revisit either arrangement later."
+      }
+    ],
+    "source": {
+      "label": "Precision tools in the Concepts manual",
+      "url": "https://concepts.app/en/manual/precision-tools"
+    },
+    "label": "Concepts alternative",
+    "accent": "freehand",
+    "exercise": "Compare two room layouts",
+    "art": "plan",
+    "alt": "In layout A the desk faces the left wall. In layout B it faces the window. Both leave space for the door to swing open."
+  },
+  {
+    "slug": "infinite-zoom",
+    "title": "Infinite zoom drawing on Android | Viterbi",
+    "description": "Hide a night sky inside a single handwritten letter. Learn how to control pen thickness, keep the canvas steady and find tiny details again in Viterbi.",
+    "headline": "Draw a galaxy inside a letter",
+    "lead": "Try infinite zoom with a single handwritten word. Start with the whole word on screen, then work your way down to a planet hidden inside a star.",
+    "steps": [
+      {
+        "title": "Choose a starting point",
+        "body": "Write the word Orbit in large letters. Leave the centre of the O empty. Open Bookmarks, choose Save this view and call it Orbit. That gives you a way back even when the edges of the letter disappear."
+      },
+      {
+        "title": "Fill the letter with stars",
+        "body": "Spread two fingers inside the O until the empty space fills the screen. With Adaptive thickness on, draw a spiral of small stars. Leave one star hollow. Pinch back out a little to see how fine the new lines look beside the original lettering."
+      },
+      {
+        "title": "Go one level deeper",
+        "body": "Zoom into the hollow star and draw a planet with rings. Save a second view called Planet. Tap Orbit in Bookmarks, then try to find your planet by zooming in manually. Tap Planet whenever you want a shortcut."
+      }
+    ],
+    "faq": [
+      {
+        "question": "Why does my pen fill the screen when I zoom in?",
+        "answer": "Fixed thickness keeps the pen width tied to the canvas, so the tip grows on screen as you zoom in. Use the control beside the pen size to turn on Adaptive thickness for finer details. Existing marks stay as drawn."
+      },
+      {
+        "question": "How do I stop the drawing from turning?",
+        "answer": "Open Orientation and choose Lock rotation. You can still pan and zoom with two fingers while the word stays upright. This setting controls the whole view, so you can keep it on as you move between details."
+      }
+    ],
+    "label": "Infinite zoom",
+    "accent": "galaxy",
+    "exercise": "Draw at three scales",
+    "art": "loop",
+    "alt": "Zoom from a ringed planet to a moon, a greenhouse and a dewdrop, then back out."
+  },
+  {
+    "slug": "vector-handwriting",
+    "title": "Vector handwriting on Android tablets | Viterbi",
+    "description": "See how vector ink keeps handwriting sharp as you zoom. Edit a handwritten equation, share a close-up and keep the original strokes in a Viterbi backup.",
+    "headline": "Keep your handwriting sharp as you zoom",
+    "lead": "Viterbi saves your handwriting as strokes it can redraw at different sizes. Try writing a fraction and editing its numerator to see what that means for your notes.",
+    "steps": [
+      {
+        "title": "Write a fraction",
+        "body": "Write 3 over 8 with a fraction bar between them. Leave a little space above the bar. Spread two fingers over the 3 until its curves fill your screen. Follow the edge of the stroke as Viterbi redraws it at the larger size."
+      },
+      {
+        "title": "Move the numerator",
+        "body": "Zoom back until you can see the whole fraction. Choose the lasso and trace a loop around just the 3. Drag it to the left, then write + 2 beside it. Lengthen the fraction bar if you need more room."
+      },
+      {
+        "title": "Share just the equation",
+        "body": "Frame the finished expression on screen. Open Export, choose PNG and select Current region. Open the saved image and zoom into the same curve. Once you can see individual pixels, switch back to the original ink in Viterbi and compare."
+      }
+    ],
+    "faq": [
+      {
+        "question": "Will a PDF keep my handwriting editable?",
+        "answer": "Viterbi renders the drawing as an image inside the exported PDF. For an editable copy, choose Export → Backup → Save backup. Open the .viterbi file in Viterbi to keep working with individual strokes, layers and bookmarks."
+      },
+      {
+        "question": "Can I sharpen a photo of handwritten notes?",
+        "answer": "A photo keeps the resolution of the original camera image. If a symbol looks blurry, zoom in and trace it with your pen on a separate layer. The new ink stays sharp as you enlarge it."
+      }
+    ],
+    "label": "Vector handwriting",
+    "accent": "handwriting",
+    "exercise": "Edit a handwritten equation",
+    "art": "fraction",
+    "alt": "The fraction three eighths in blue ink. Editing shifts the three left and adds two to the numerator."
+  }
+]

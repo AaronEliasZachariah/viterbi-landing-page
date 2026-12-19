@@ -1,0 +1,24 @@
+<svg viewBox="0 0 720 440" role="img" aria-labelledby="fraction-title" xmlns="http://www.w3.org/2000/svg">
+  <title id="fraction-title"><!-- description --></title>
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <rect width="32" height="32" fill="#152843"/>
+      <path d="M32 0H0V32" stroke="#314865" fill="none"/>
+    </pattern>
+  </defs>
+  <rect width="720" height="440" fill="url(#grid)"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M216 224Q354 217 502 220" stroke="#f4f8ff" stroke-width="7"/>
+    <path d="M370 311C316 291 332 247 367 254C412 260 379 301 350 316C319 336 330 375 365 372C417 367 395 323 370 311" stroke="#9dc9ff" stroke-width="9"/>
+    <g class="numerator">
+      <path d="M329 88Q348 67 375 75C412 91 368 124 349 128C377 120 401 137 387 165Q367 198 324 174" stroke="#9dc9ff" stroke-width="9"/>
+      <path d="M341 45C254 59 271 212 356 204C469 197 437 32 346 49" stroke="#ffba75" stroke-width="3" stroke-dasharray="7 10"/>
+    </g>
+    <g class="changed" stroke="#a7e7c7" stroke-width="8">
+      <path d="M336 129L385 126M361 99L358 154M423 95C433 56 501 73 477 116Q470 129 417 181Q446 177 486 179"/>
+    </g>
+    <g class="original" stroke="#ffba75" stroke-width="3">
+      <path d="M275 128Q205 121 199 166M187 146L198 166L216 151"/>
+    </g>
+  </g>
+</svg>
