@@ -1,0 +1,162 @@
+#community {
+  --review-gap: 2vw;
+  --card-width: max(280px, 20vw);
+  --card-bg: #172b48;
+  --tile: #7dc4ff;
+  padding: 25px 0 14px;
+  border-bottom: 1px solid var(--rule);
+}
+.review-rail {
+  display: flex;
+  width: 100%;
+  padding: 15px 0;
+  overflow-x: auto;
+  overflow-anchor: none;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+}
+.review-rail:focus-visible {outline-offset: -4px}
+.review-rail::-webkit-scrollbar {height: 6px}
+.rolling .review-rail {scrollbar-width: none}
+.rolling .review-rail::-webkit-scrollbar {display: none}
+.review-set, .reader-list {list-style: none; padding: 0; margin: 0}
+.review-set {
+  display: flex;
+  flex: none;
+  width: max-content;
+  gap: var(--review-gap);
+  padding-inline: calc(var(--review-gap) / 2);
+}
+.review-card {
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  overflow-wrap: anywhere;
+  background: var(--card-bg);
+  border-radius: 9px;
+  color: #d3e0f4;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.review-set .review-card {width: var(--card-width)}
+.rolling .review-set .review-card {cursor: pointer}
+.rolling .review-set .review-card:hover {background: #1b3251}
+.review-card h3 {
+  font-size: 16px;
+  font-weight: 740;
+  letter-spacing: -.018em;
+  line-height: 1.32;
+  color: var(--white);
+}
+.review-meta {display: flex; align-items: center; gap: 8px; min-height: 18px; margin: 6px 0 9px}
+.review-meta small {font-size: 12px; line-height: 1.4; color: var(--blue); font-weight: 640}
+.review-stars {display: inline-flex; gap: 2px}
+.review-stars i {
+  background: var(--tile);
+  display: grid;
+  place-items: center;
+  width: 17px;
+  height: 17px;
+  border-radius: 3px;
+}
+.review-stars i::before {
+  content: "";
+  width: 15px;
+  height: 15px;
+  background: var(--navy);
+  clip-path: polygon(50% 2%,63% 35%,99% 38%,71% 60%,80% 95%,50% 76%,20% 95%,29% 60%,1% 38%,37% 35%);
+}
+.review-stars .empty {background: #617796}
+.review-card :is(p, blockquote) {white-space: pre-line}
+.rolling .review-set :is(p, blockquote) {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 5;
+  overflow: hidden;
+}
+.review-more {
+  align-self: flex-start;
+  padding: 3px 0;
+  background: none;
+  border: 0;
+  font-weight: 660;
+  color: var(--blue);
+}
+.review-more:hover, .review-author a:hover {text-decoration: underline; text-underline-offset: 3px}
+.review-author {
+  margin-top: auto;
+  padding-top: 16px;
+  display: grid;
+  align-items: center;
+  grid-template-columns: 19px minmax(0, 1fr) auto;
+  gap: 9px;
+  font-weight: 710;
+  line-height: 1.35;
+  color: var(--white);
+}
+.review-author::before {content: ""; grid-column: 1 / -1; border-top: 1px solid #324866; margin-bottom: 4px}
+.review-author img {object-fit: contain}
+.review-author a {text-decoration: none}
+.review-author time {font-size: 11px; font-weight: 540; color: var(--muted); white-space: nowrap}
+.mail-icon {width: 18px; height: 14px; border-radius: 3px; border: 1.6px solid var(--blue); overflow: hidden}
+.mail-icon::before {
+  content: "";
+  display: block;
+  width: 11px;
+  height: 11px;
+  margin: -6px auto;
+  transform: rotate(45deg);
+  border: solid var(--blue);
+  border-width: 0 1.6px 1.6px 0;
+}
+.review-controls, .reader-filters, .reader-head {display: flex; align-items: center; gap: 8px}
+.review-controls {justify-content: center; padding-top: 3px}
+.review-controls button, .reader-filters button, .reader-head button {
+  padding: 10px 14px;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  color: var(--blue);
+  font-size: 14px;
+  font-weight: 650;
+  min-height: 40px;
+}
+.review-controls button:hover, #review-dialog button:hover, .reader-filters [aria-pressed="true"] {
+  background: var(--raised);
+  color: var(--white);
+}
+#review-motion {display: inline-flex; gap: 9px; align-items: center; color: var(--muted)}
+#review-motion::before {content: ""; width: 4px; height: 11px; border-inline: 3px solid currentColor}
+#review-motion.paused::before {width: 0; height: 0; border: 6px solid transparent; border-width: 6px 0 6px 10px; border-left-color: currentColor}
+#review-dialog {
+  padding: 0;
+  width: min(780px, 94vw);
+  height: min(810px, 90dvh);
+  background: var(--navy);
+  color: var(--white);
+  border: 1px solid var(--rule);
+  border-radius: 16px;
+  overflow: hidden;
+}
+#review-dialog[open] {display: flex; flex-direction: column}
+#review-dialog::backdrop {background: #040a17cf}
+html:has(#review-dialog[open]) {overflow: hidden}
+.reader-head {justify-content: space-between; padding: 18px 22px 8px}
+.reader-head h2 {font-size: clamp(20px, 4vw, 28px); letter-spacing: -.04em}
+.reader-head button {font-size: 26px; line-height: 1; padding: 4px 10px}
+.reader-filters {flex-wrap: wrap; padding: 0 22px 14px; border-bottom: 1px solid var(--rule)}
+.reader-filters button {color: var(--muted); padding: 6px 10px}
+.reader-body {overflow-y: auto; overscroll-behavior: contain; padding: 12px 22px 20px}
+.reader-note {color: var(--muted); font-size: 13px; margin-bottom: 14px}
+.reader-list {display: grid; gap: 14px}
+.reader-list .review-card {font-size: 16px; line-height: 1.65}
+.reader-list .review-author a {color: var(--blue); text-decoration: underline; text-underline-offset: 3px}
+@media (max-width: 700px) {
+  #community {padding-top: 12px; --review-gap: 14px}
+  .review-rail {padding-block: 8px}
+  .reader-head {padding: 10px 12px 4px}
+  .reader-filters {padding: 0 10px 10px; gap: 3px}
+  .reader-filters button {font-size: 12px; padding-inline: 6px}
+  .reader-body {padding: 10px}
+  .reader-list .review-card {padding: 16px}
+}
