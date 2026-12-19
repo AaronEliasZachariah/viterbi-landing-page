@@ -7,10 +7,12 @@
 # first deploy, since eliascorp.org is a zone in this account).
 
 name = "viterbi-ink-site"
+main = "verification.mjs"
 compatibility_date = "2026-07-01"
 
 [assets]
 directory = "./public"
+binding = "ASSETS"
 
 [[routes]]
 pattern = "viterbi.eliascorp.org"
