@@ -1,10 +1,4 @@
-# Cloudflare Workers — static-assets deploy for the Viterbi Ink site.
-# Serves index.html / privacy.html / style.css at https://viterbi.eliascorp.org.
-#
-# This is a SEPARATE worker from the personal site (`eliascorp-v2`), so deploying
-# here never touches eliascorp.org itself. The [[routes]] custom_domain binds the
-# viterbi.eliascorp.org subdomain (Cloudflare adds the DNS record + TLS cert on
-# first deploy, since eliascorp.org is a zone in this account).
+# Viterbi Ink. Keep the existing custom domains for links to earlier releases.
 
 name = "viterbi-ink-site"
 main = "verification.mjs"
@@ -13,6 +7,7 @@ compatibility_date = "2026-07-01"
 [assets]
 directory = "./public"
 binding = "ASSETS"
+run_worker_first = true
 
 [[routes]]
 pattern = "viterbi.eliascorp.org"
@@ -20,4 +15,12 @@ custom_domain = true
 
 [[routes]]
 pattern = "viterbi.aeliasz.com"
+custom_domain = true
+
+[[routes]]
+pattern = "viterbi-ink.app"
+custom_domain = true
+
+[[routes]]
+pattern = "www.viterbi-ink.app"
 custom_domain = true

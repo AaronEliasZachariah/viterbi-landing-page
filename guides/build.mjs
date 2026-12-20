@@ -2,7 +2,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { strict as assert } from 'node:assert';
 
-const origin = 'https://viterbi.aeliasz.com';
+const origin = 'https://viterbi-ink.app';
 const read = file => readFileSync(new URL(file, import.meta.url), 'utf8').replaceAll('\r\n', '\n');
 const guides = JSON.parse(read('content.json'));
 const home = read('../public/index.html');

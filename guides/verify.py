@@ -9,7 +9,7 @@ import json
 import sys
 
 ROOT = Path(__file__).resolve().parent.parent / "public"
-HOST = "https://viterbi.aeliasz.com"
+HOST = "https://viterbi-ink.app"
 AGENT = "OAI-SearchBot"
 LIVE = "--live" in sys.argv
 
