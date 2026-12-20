@@ -68,6 +68,7 @@ for url in urls:
     assert all("noindex" not in v.lower() for v in page.values("meta", "content", name="robots")), url
     assert any(page.values("meta", "content", name="description")), url
     if page.route not in ("/privacy", "/ink-lab"):
+        assert page.values("a", "href").count("https://aeliasz.com/audens-labs/#support") == 1, url
         metadata, = page.metadata
         assert metadata["url"] == url, url
         app = metadata["mainEntity" if page.route == "/" else "about"]
