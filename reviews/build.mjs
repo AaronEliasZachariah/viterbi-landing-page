@@ -76,10 +76,6 @@ ${playRow.map(item=>card(item,'Google Play')).join('\n')}
 ${lowerRow.map(({item,source})=>card(item,source)).join('\n')}
         </ul>
       </div>
-      <div class="review-controls" hidden>
-        <button id="review-motion" type="button">Pause</button>
-        <button id="read-reviews" type="button" aria-haspopup="dialog">Read all ${total} <span aria-hidden="true">→</span></button>
-      </div>
       <dialog id="review-dialog" aria-labelledby="review-title">
         <div class="reader-head">
           <h2 id="review-title">Reviews and feedback</h2>

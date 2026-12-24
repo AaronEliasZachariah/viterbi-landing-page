@@ -5,11 +5,9 @@
   const list = dialog.querySelector('.reader-list');
   const scroller = dialog.querySelector('.reader-body');
   const filters = [...dialog.querySelectorAll('[data-filter]')];
-  const motion = section.querySelector('#review-motion');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const rails = [...section.querySelectorAll('.review-rail')];
   const items = [...section.querySelectorAll('.review-card')];
-  let paused = reduced.matches;
   let inView = false;
 
   function filterBy(source) {
@@ -43,7 +41,6 @@
   }
 
   for (const button of filters) button.addEventListener('click', () => filterBy(button.dataset.filter));
-  section.querySelector('#read-reviews').addEventListener('click', () => openReader());
   dialog.querySelector('.reader-head button').addEventListener('click', () => dialog.close());
   dialog.addEventListener('close', () => {
     for (const rail of tracks) rail.hovered = rail.element.matches(':hover') && matchMedia('(hover: hover)').matches;
@@ -51,7 +48,6 @@
   });
 
   section.classList.add('rolling');
-  section.querySelector('.review-controls').hidden = false;
   const more = document.createElement('button');
   more.className = 'review-more';
   more.type = 'button';
@@ -165,7 +161,8 @@
     frame = requestAnimationFrame(animate);
   }
   function schedule() {
-    const running = !paused && inView && !document.hidden && !dialog.open && tracks.some(canMove);
+    // The rows stay still for visitors who ask for reduced motion; they scroll them by hand.
+    const running = !reduced.matches && inView && !document.hidden && !dialog.open && tracks.some(canMove);
     if (!running) {
       cancelAnimationFrame(frame);
       frame = previous = undefined;
@@ -173,19 +170,10 @@
       frame = requestAnimationFrame(animate);
     }
   }
-  function setPaused(value) {
-    paused = value;
-    motion.classList.toggle('paused', value);
-    motion.textContent = value ? 'Play' : 'Pause';
-    motion.setAttribute('aria-label', motion.textContent + ' scrolling reviews');
-    schedule();
-  }
-  motion.addEventListener('click', () => setPaused(!paused));
-  reduced.addEventListener('change', () => setPaused(reduced.matches));
+  reduced.addEventListener('change', schedule);
   document.addEventListener('visibilitychange', schedule);
   new IntersectionObserver(([entry]) => {
     inView = entry.isIntersecting;
     schedule();
   }).observe(section);
-  setPaused(paused);
 })();
