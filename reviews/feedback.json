@@ -26,14 +26,6 @@
       "body": "Excellent app! I'm using it for note-taking and really loving the experience. few suggestions that could make it even better: 1.A rectangle selection tool to select, move and resize handwritten content. 2.Better shape recognition, especially when drawing quickly. 3.Dashed and dotted pen styles. 4.An opacity adjustment option for the highlighter. 5.Improved palm rejection, as sometimes lifting the S Pen triggers an accidental two-finger undo gesture. 6.Google Drive sync for easy backup/sync"
     },
     {
-      "id": "4e43e6d9-f708-4786-9243-a659bf7905e1",
-      "author": "Uvanshh",
-      "date": "2026-12-09",
-      "rating": 5,
-      "title": "On a second device",
-      "body": "Rating 5 stars from my tablet also😁"
-    },
-    {
       "id": "d0a2893d-27e8-4b11-a81b-9b19224647a8",
       "author": "Kyna",
       "date": "2026-12-08",
@@ -180,11 +172,6 @@
       "author": "shubham Pawar"
     },
     {
-      "title": "Mind mapping at 36×",
-      "body": "Casually noticing that I am mind-mapping in 36× zoom midway.",
-      "author": "Lily Holmes fake PHD in comrades"
-    },
-    {
       "title": "A first impression",
       "body": "Your app looks absolutely amazing, and it’s exactly what I’ve been looking for!",
       "author": "ByteStorm"
@@ -223,140 +210,9 @@
       "title": "Moving on from Concepts",
       "body": "I can stop paying for Concepts now.",
       "author": "Lily Holmes fake PHD in comrades"
-    },
-    {
-      "title": "A note of appreciation",
-      "body": "You did exceptional work. It’s the least I can do.",
-      "author": "Lily Holmes fake PHD in comrades"
     }
   ],
-  "discord": [
-    {
-      "title": "Moving an entire library",
-      "summary": "A reader who had struggled to reopen large backups said the import now worked. They were delighted to be able to move a whole library at once.",
-      "date": "2026-12-15"
-    },
-    {
-      "title": "Panning on a busy canvas",
-      "summary": "A member retested a densely packed canvas after the update. Panning felt smooth again, although moving thousands of selected objects still slowed things down and used a lot of battery.",
-      "date": "2026-12-15"
-    },
-    {
-      "title": "A fixed grid for measuring",
-      "summary": "One contributor suggested keeping a fixed grid on screen so it could serve as a measuring guide.",
-      "date": "2026-12-15"
-    },
-    {
-      "title": "Snapping drawings to a grid",
-      "summary": "One member still used Concepts for grid snapping and would like to line up drawings the same way in Viterbi.",
-      "date": "2026-12-15"
-    },
-    {
-      "title": "Keeping maths pages in order",
-      "summary": "A member who solves maths problems on separate pages had found it hard to reorder them. They loved the redesigned page panel.",
-      "date": "2026-12-13"
-    },
-    {
-      "title": "More space around PDFs",
-      "summary": "One reader wanted room to write around all four edges of a PDF, plus precise pen widths and a choice of export resolution.",
-      "date": "2026-12-13"
-    },
-    {
-      "title": "Studying on a phone",
-      "summary": "A phone user wanted to add tables and text templates, open the text tool with a finger and set reminders for revision.",
-      "date": "2026-12-13"
-    },
-    {
-      "title": "Reading a 700-page book",
-      "summary": "A reader tried the horizontal layout with a book of more than 700 pages and found it remarkably smooth. They also liked playing a tour of the canvas.",
-      "date": "2026-12-10"
-    },
-    {
-      "title": "Resting a palm on a PDF",
-      "summary": "After the update, one member said their PDF stopped flickering. They could rest a palm on a zoomed page without selecting an image and liked selecting several pictures together.",
-      "date": "2026-12-10"
-    },
-    {
-      "title": "Sharing ideas for the app",
-      "summary": "One contributor said they liked Viterbi and followed up with suggestions by email.",
-      "date": "2026-12-10"
-    },
-    {
-      "title": "Organising a mind map",
-      "summary": "One learner found it intuitive to organise ideas and see connections in a mind map. Their next priority was a better scheduler for spaced revision.",
-      "date": "2026-12-08"
-    },
-    {
-      "title": "From a PDF to a mind map",
-      "summary": "A reader wanted smoother scrolling and a way to bring selected PDF pages straight into a mind map without clipping each one by hand.",
-      "date": "2026-12-08"
-    },
-    {
-      "title": "Moving through a large map",
-      "summary": "A member who tested a large map found movement smoother than in Concepts overall, but noticed stutters when groups of handwritten notes and typed text came into view.",
-      "date": "2026-12-05"
-    },
-    {
-      "title": "Working across layers",
-      "summary": "One member wanted to choose when other layers fade, so they could see the entire drawing as they worked.",
-      "date": "2026-12-04"
-    },
-    {
-      "title": "Keeping track of study tasks",
-      "summary": "One contributor asked for checklists, a calendar and reminders so they could keep track of study tasks on a phone.",
-      "date": "2026-12-04"
-    },
-    {
-      "title": "Handwriting and backups",
-      "summary": "A member came for mind mapping and said writing on the canvas felt like writing by hand. They found it difficult to locate and reopen a backup and wanted an easier way back to saved work.",
-      "date": "2026-11-30"
-    },
-    {
-      "title": "Moving between devices",
-      "summary": "One member wanted to pick up the same notes on a second device without having to move files by hand.",
-      "date": "2026-11-30"
-    },
-    {
-      "title": "Revision with PDF notes",
-      "summary": "A learner liked organising revision alongside PDFs. They wanted subject tags and a way to see how much of each topic they had covered.",
-      "date": "2026-11-25"
-    },
-    {
-      "title": "Writing at different scales",
-      "summary": "A writer liked seeing extra lines appear as they zoomed in, but sometimes lost track of the scale. They asked for a way to lock the background.",
-      "date": "2026-11-19"
-    },
-    {
-      "title": "Affordable study tools",
-      "summary": "One student asked for the essential study tools to stay affordable, especially for people who cannot manage an ongoing subscription.",
-      "date": "2026-11-15"
-    },
-    {
-      "title": "What matters in a notes app",
-      "summary": "A prospective user put reliable handwriting, smooth performance and customisable menus ahead of new AI features.",
-      "date": "2026-11-15"
-    },
-    {
-      "title": "Telling erasers apart",
-      "summary": "A member learnt the difference between the stroke and pixel erasers by trying them. They suggested making the icons easier to tell apart.",
-      "date": "2026-11-14"
-    },
-    {
-      "title": "Timing a study session",
-      "summary": "A mind mapper wanted to see the focus timer while drawing and look back at how much time they spent studying each day.",
-      "date": "2026-11-13"
-    },
-    {
-      "title": "Flashcards and infinite zoom",
-      "summary": "A member looking for infinite zoom on a Samsung tablet also wanted to draw flashcards and cover up answers for self-testing.",
-      "date": "2026-11-12"
-    },
-    {
-      "title": "A single purchase",
-      "summary": "One member preferred a single purchase to a subscription and wanted to open notes across devices.",
-      "date": "2026-11-05"
-    }
-  ],
+  "discord": [],
   "email": [
     {
       "title": "Improvements over time",
@@ -378,12 +234,6 @@
       "body": "I love your app VITERBI ink",
       "date": "2026-11-30",
       "subject": true
-    },
-    {
-      "title": "Seeing feedback put to work",
-      "body": "I saw the release notes - delete showing when you select text on its own, and multi-select working in the PDF reader panel. Both of those read like real tester reports rather than things you'd have thought of alone, which is the sign the test is doing its job.",
-      "date": "2026-08-05",
-      "tester": true
     }
   ]
 }
