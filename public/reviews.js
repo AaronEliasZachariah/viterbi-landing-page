@@ -36,7 +36,7 @@
     filterBy('All');
     dialog.showModal();
     const selected = list.querySelector('[data-review="' + index + '"]');
-    if (index) scroller.scrollTop = selected.offsetTop - scroller.offsetTop - 12;
+    if (selected) scroller.scrollTop = selected.getBoundingClientRect().top - scroller.getBoundingClientRect().top - 12;
     schedule();
   }
 
