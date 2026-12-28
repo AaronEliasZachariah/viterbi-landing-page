@@ -11,6 +11,8 @@ a {color: var(--blue); text-underline-offset: 3px}
 .page strong {color: var(--white)}
 .perm {width: 100%; margin-top: 14px; border-collapse: collapse; background: var(--panel)}
 .perm th, .perm td {padding: 12px; border: 1px solid var(--rule); text-align: left; vertical-align: top; font-size: 15px; overflow-wrap: anywhere}
+.perm th:first-child {width: 34%}
+.perm + p {margin-top: 14px}
 footer {padding: 20px; text-align: center; border-top: 1px solid var(--rule)}
 @media (max-width: 500px) {
   .perm th, .perm td {padding: 7px; font-size: 13px}
