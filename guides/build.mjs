@@ -1,6 +1,7 @@
 // Run with Node from any directory. Commit the static output alongside the source.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { strict as assert } from 'node:assert';
+import { loadPosts, sitemapEntries } from '../blog/posts.mjs';
 
 const origin = 'https://viterbi-ink.app';
 const read = file => readFileSync(new URL(file, import.meta.url), 'utf8').replaceAll('\r\n', '\n');
@@ -207,9 +208,11 @@ function sitemapEntry(slug) {
     '    <image:image><image:loc>' + escape(imageURL(file)) + '</image:loc></image:image>');
   return ['  <url>', '    <loc>' + origin + '/' + slug + '</loc>', ...images, '  </url>'].join('\n');
 }
+// blog/build.mjs refreshes the blog entries on its own, using the same helper.
+const entries = [...paths.map(sitemapEntry), ...sitemapEntries(loadPosts())];
 publish('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-${paths.map(sitemapEntry).join('\n')}
+${entries.join('\n')}
 </urlset>
 `);
-console.log(`${check ? 'Checked' : 'Built'} ${guides.length} guides and ${paths.length} sitemap entries.`);
+console.log(`${check ? 'Checked' : 'Built'} ${guides.length} guides and ${entries.length} sitemap entries.`);

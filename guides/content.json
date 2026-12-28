@@ -121,10 +121,10 @@
   },
   {
     "slug": "offline-note-taking",
-    "title": "Offline Android notes without an account | Viterbi",
-    "description": "Take handwritten notes offline on Android without signing in. Learn where Viterbi saves your work and how to back up one canvas or your library.",
-    "headline": "Take notes offline without an account",
-    "lead": "Viterbi saves your notes on your Android device. You can write without signing in, work in aeroplane mode and keep an editable backup somewhere you choose.",
+    "title": "Offline note-taking on Android | Viterbi",
+    "description": "Take handwritten notes offline on Android. Learn where Viterbi saves your work on your device and how to back up one canvas or your library.",
+    "headline": "Take notes offline on Android",
+    "lead": "Viterbi saves your notes on your Android device. You can write in aeroplane mode and keep an editable backup somewhere you choose.",
     "steps": [
       {
         "title": "Prepare for the trip",

@@ -1,0 +1,4 @@
+# GitHub Pages (Jekyll) must not render the blog sources; the real blog is https://viterbi-ink.app/blog/
+exclude:
+  - blog
+  - scripts

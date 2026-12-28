@@ -1,0 +1,30 @@
+# Viterbi Ink
+
+> Viterbi Ink is a free Android app for handwritten notes, mindmaps and PDFs on a true infinite canvas with true infinite zoom. It has no ads and is in early access. The Google Play title is "Viterbi: Infinite Canvas Notes" and the developer is Audens Labs.
+
+- Works on Android phones and tablets, and is optimised for the S Pen and Samsung Galaxy tablets.
+- Stroke thickness adapts as you zoom, so you don't change pen size to add fine detail to a mindmap.
+- Put PDFs on the canvas and drag clips out of them. Each clip links back to its exact spot in the PDF.
+- Keep a document open side by side with the canvas.
+- Works offline, and canvases stay on the device.
+- Low-latency vector ink with pressure-aware brushes.
+
+## Website
+
+- [Viterbi Ink homepage](https://viterbi-ink.app/): what the app does, with screenshots, reviews and the Google Play link.
+
+## Guides
+
+- [Infinite canvas for Android](https://viterbi-ink.app/infinite-canvas-android): Handwrite a mind map on an infinite Android canvas. Branch out in any direction, add detail inside a sketch and bookmark views to revisit later.
+- [S Pen notes on Galaxy Tab](https://viterbi-ink.app/s-pen-notes): Set up Viterbi for handwriting on a Samsung Galaxy Tab. Use your S Pen to write, a finger to pan and the pen button to erase or select notes.
+- [PDF annotation](https://viterbi-ink.app/pdf-annotation): Open lecture slides beside an infinite canvas on Android. Write on a PDF, clip a diagram into your notes and jump back to the original slide.
+- [Offline notes and backups](https://viterbi-ink.app/offline-note-taking): Take handwritten notes offline on Android. Learn where Viterbi saves your work on your device and how to back up one canvas or your library.
+- [Endless Paper alternative](https://viterbi-ink.app/endless-paper-android-alternative): Draw a city inside a window on your Android tablet. Use Viterbi’s deep zoom and bookmarks, and learn what you can bring over from Endless Paper.
+- [Concepts alternative](https://viterbi-ink.app/concepts-alternative): Compare Concepts and Viterbi for Android. Sketch a room by hand, move ideas with the lasso and use layers to separate rough notes from the plan.
+- [Infinite zoom](https://viterbi-ink.app/infinite-zoom): Hide a night sky inside a single handwritten letter. Learn how to control pen thickness, keep the canvas steady and find tiny details again in Viterbi.
+- [Handwritten notes on Android](https://viterbi-ink.app/handwritten-notes-android): Zoom in on handwritten notes without blurring the lines. Move part of an equation, share a close-up and keep an editable copy in Viterbi.
+
+## Blog
+
+- [Viterbi Ink blog: infinite canvas notes on Android](https://viterbi-ink.app/blog/): every post, newest first.
+- [Infinite canvas note apps on Android in 2027: what "true infinite zoom" means and which apps have it](https://viterbi-ink.app/blog/infinite-canvas-apps-android): Which Android note apps have an infinite canvas, what "true infinite zoom" means, and a two-minute test that shows how deep any app goes.

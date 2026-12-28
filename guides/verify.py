@@ -16,7 +16,9 @@ LIVE = "--live" in sys.argv
 
 def load(route):
     if not LIVE:
-        name = route[1:] or "index"
+        name = route[1:]
+        if not name or name.endswith("/"):
+            name += "index"
         return (ROOT / (name if "." in name else name + ".html")).read_text(encoding="utf-8")
     url = HOST + route
     # This simulates a user-agent string. Only provider logs can confirm a verified bot visit.
@@ -52,7 +54,10 @@ robots.parse(load("/robots.txt").splitlines())
 assert HOST + "/sitemap.xml" in (robots.site_maps() or [])
 sitemap = ElementTree.fromstring(load("/sitemap.xml"))
 urls = [loc.text for loc in sitemap.findall("{*}url/{*}loc")]
-expected = {HOST + "/" + ("" if f.stem == "index" else f.stem) for f in ROOT.glob("*.html")}
+expected = set()
+for file in ROOT.rglob("*.html"):
+    path = file.relative_to(ROOT).with_suffix("").as_posix()
+    expected.add(HOST + "/" + (path[:-len("index")] if file.stem == "index" else path))
 assert len(urls) == len(expected) and set(urls) == expected, set(urls) ^ expected
 pages = {}
 image_map = {
@@ -70,8 +75,17 @@ for url in urls:
     if page.route not in ("/privacy", "/ink-lab"):
         assert page.values("a", "href").count("https://aeliasz.com/audens-labs/#support") == 1, url
         metadata, = page.metadata
-        assert metadata["url"] == url, url
-        app = metadata["mainEntity" if page.route == "/" else "about"]
+        if page.route.startswith("/blog/"):
+            nodes = {node["@type"]: node for node in metadata["@graph"]}
+            article = nodes.get("Article")
+            described = article["mainEntityOfPage"]["@id"] if article else nodes["Blog"]["url"]
+            app = nodes["SoftwareApplication"]
+            primary = article and article["image"]
+        else:
+            described = metadata["url"]
+            app = metadata["mainEntity" if page.route == "/" else "about"]
+            primary = metadata.get("primaryImageOfPage", {}).get("contentUrl")
+        assert described == url, url
         assert app["installUrl"] == "https://play.google.com/store/apps/details?id=com.viterbi"
         preview, = page.values("meta", "content", property="og:image")
         assert page.values("meta", "content", name="twitter:image") == [preview], url
@@ -84,9 +98,9 @@ for url in urls:
         assert set(image_map[url]) <= {urljoin(url, s) for s in rendered if s}, url
         assets.update(image_map[url])
         if image_map[url]:
-            assert metadata["primaryImageOfPage"]["contentUrl"] == preview == image_map[url][0], url
+            assert primary == preview == image_map[url][0], url
         else:
-            assert "primaryImageOfPage" not in metadata, url
+            assert not primary, url
         if page.route == "/":
             assert app["screenshot"] == image_map[url] and len(image_map[url]) > 1
     pages[url] = page
@@ -110,8 +124,13 @@ for url, page in pages.items():
         if fragment:
             assert any(attrs.get("id") == fragment for _, attrs in pages[target].tags), (url, href)
     if page.route not in ("/", "/privacy", "/ink-lab"):
-        assert page.route in pages[HOST + "/"].values("a", "href"), url
-        assert "https://play.google.com/store/apps/details?id=com.viterbi" in page.values("a", "href"), url
+        parent, store = "/", "https://play.google.com/store/apps/details?id=com.viterbi"
+        if page.route.startswith("/blog/"):
+            slug = page.route[len("/blog/"):]
+            parent = "/blog/" if slug else "/"
+            store += "&referrer=utm_source%3Dblog%26utm_medium%3Dseo%26utm_campaign%3D" + (slug or "blog-index")
+        assert page.route in pages[HOST + parent].values("a", "href"), url
+        assert store in page.values("a", "href"), url
         assert page.values("meta", "content", property="og:url") == [url], url
 
 print("Live" if LIVE else "Local", len(pages), "pages passed sitemap, robots, canonical and link checks.")
