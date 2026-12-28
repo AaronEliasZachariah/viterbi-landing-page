@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>True infinite zoom on Android: why it is hard and what it feels like</title>
+  <meta name="description" content="What true infinite zoom actually means for your notes, why most canvases stop somewhere, and the story of building Viterbi Ink as a solo developer.">
+  <link rel="canonical" href="https://viterbi-ink.app/blog/true-infinite-zoom">
+  <meta name="theme-color" content="#0d192e">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Viterbi Ink">
+  <meta property="og:title" content="Why true infinite zoom is so hard on Android (and why I spent eight months on it)">
+  <meta property="og:description" content="What true infinite zoom actually means for your notes, why most canvases stop somewhere, and the story of building Viterbi Ink as a solo developer.">
+  <meta property="og:url" content="https://viterbi-ink.app/blog/true-infinite-zoom">
+  <meta property="og:image" content="https://viterbi-ink.app/media/features/zoom-1600.webp">
+  <meta property="og:image:alt" content="Zooming deep into a handwritten note on Viterbi Ink's infinite canvas.">
+  <meta property="article:published_time" content="2026-12-28">
+  <meta property="article:modified_time" content="2026-12-28">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://viterbi-ink.app/media/features/zoom-1600.webp">
+  <meta name="twitter:image:alt" content="Zooming deep into a handwritten note on Viterbi Ink's infinite canvas.">
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://viterbi-ink.app/blog/true-infinite-zoom#article",
+      "headline": "Why true infinite zoom is so hard on Android (and why I spent eight months on it)",
+      "description": "What true infinite zoom actually means for your notes, why most canvases stop somewhere, and the story of building Viterbi Ink as a solo developer.",
+      "image": "https://viterbi-ink.app/media/features/zoom-1600.webp",
+      "datePublished": "2026-12-28",
+      "dateModified": "2026-12-28",
+      "inLanguage": "en-AU",
+      "author": {
+        "@type": "Person",
+        "name": "Aaron Elias Zachariah",
+        "description": "Developer of Viterbi Ink"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Audens Labs"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://viterbi-ink.app/blog/true-infinite-zoom"
+      },
+      "about": {
+        "@id": "https://viterbi-ink.app/#app"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://viterbi-ink.app/blog/true-infinite-zoom#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is true infinite zoom?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It means you can keep zooming into any part of your canvas and keep writing at a comfortable size, with no point where the app stops you or your ink starts to break up."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is there an Endless Paper app for Android?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not that I know of. Endless Paper is an iPad app. I built Viterbi Ink because I wanted that kind of zoom on Android."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is Viterbi Ink free?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. It's free, has no ads and will stay ad-free. It's in early access on Google Play."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://viterbi-ink.app/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://viterbi-ink.app/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Why true infinite zoom is so hard on Android (and why I spent eight months on it)",
+          "item": "https://viterbi-ink.app/blog/true-infinite-zoom"
+        }
+      ]
+    },
+    {
+      "@id": "https://viterbi-ink.app/#app",
+      "@type": "SoftwareApplication",
+      "name": "Viterbi: Infinite Canvas Notes",
+      "alternateName": "Viterbi",
+      "operatingSystem": "Android",
+      "applicationCategory": "ProductivityApplication",
+      "url": "https://viterbi-ink.app/",
+      "installUrl": "https://play.google.com/store/apps/details?id=com.viterbi",
+      "sameAs": "https://play.google.com/store/apps/details?id=com.viterbi"
+    }
+  ]
+}</script>
+  <link rel="icon" href="/media/app-icon.webp" type="image/webp">
+  <link rel="alternate" type="application/rss+xml" title="Viterbi Ink blog" href="/blog/feed.xml">
+  <link rel="preload" href="/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/theme.css">
+  <link rel="stylesheet" href="/notebook.css">
+  <link rel="stylesheet" href="/guides.css">
+  <link rel="stylesheet" href="/blog.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="mast wrap" id="top">
+    <a href="/" class="brand"><img src="/media/app-icon.webp" width="34" height="34" alt="">Viterbi</a>
+    <nav aria-label="Main navigation"><a href="/#canvas">Features</a><a href="/#guides">Guides</a><a href="/#community">Reviews</a></nav>
+    <a class="discord-link" href="https://discord.gg/mxqJMxgtPg" aria-label="Join the Discord community"><img src="/media/discord.svg" width="22" height="22" alt=""><span>Join Discord</span></a>
+  </header>
+  <main id="main">
+    <article aria-labelledby="post-title">
+      <div class="hero">
+        <header class="post-column post-head">
+          <a class="guide-back" href="/blog/"><span aria-hidden="true">←</span> All posts</a>
+          <h1 id="post-title">Why true infinite zoom is so hard on Android (and why I spent eight months on it)</h1>
+          <p class="post-meta">By Aaron Elias Zachariah, developer of Viterbi Ink</p>
+          <p class="post-meta"><span>Published <time datetime="2026-12-28">28 December 2026</time></span> · <span>Updated <time datetime="2026-12-28">28 December 2026</time></span></p>
+        </header>
+      </div>
+      <div class="post-column post-body">
+<p>A while ago I saw someone on an iPad zoom into a single word of their notes, then into a letter of that word, and start a whole new mindmap inside it. That was Endless Paper. I went looking for the same thing on Android and couldn't find it, so I built Viterbi Ink. This post is about why that took me about eight months, and what &quot;true infinite zoom&quot; actually gets you when you study.</p>
+<p>If you want the comparison of Android infinite canvas apps, that's in my <a href="/blog/infinite-canvas-apps-android">last post</a>. This one goes deeper on zoom itself.</p>
+<figure><img src="/media/features/zoom-1600.webp" srcset="/media/features/zoom-768.webp 768w, /media/features/zoom-1600.webp 1600w" sizes="(min-width: 1100px) 900px, (min-width: 700px) 620px, 92vw" width="1600" height="800" alt="Zooming deep into a handwritten note on Viterbi Ink's infinite canvas." fetchpriority="high"></figure>
+<h2 id="what-true-infinite-zoom-feels-like">What true infinite zoom feels like</h2>
+<p>Most people think of zoom as a way to look closer. With true infinite zoom it becomes a way to organise.</p>
+<p>Say you're studying cardiology. At the top level you write &quot;Heart&quot; and draw a few branches: anatomy, conduction, heart failure, arrhythmias. You zoom into &quot;arrhythmias&quot; and there's room for a full page on atrial fibrillation. You zoom into one line of that page and write out the mechanism. Zoom into one word of the mechanism and add the drug that targets it.</p>
+<p>Zoom all the way back out and it's still just &quot;Heart&quot; with four branches. Everything else is tucked inside, in the place where it belongs.</p>
+<p>It works with PDFs too. Drag a clip out of your lecture slides, zoom into it, and write your own notes inside the clip, right next to the bit of the slide they explain.</p>
+<p>And at the end of a term, you can zoom out until every week's notes fit on one screen. Twelve weeks of lectures become one map you can actually see.</p>
+<p>That's the whole idea. Detail lives inside the thing it explains, instead of on page 14 of a notebook.</p>
+<h2 id="why-most-canvases-stop-somewhere">Why most canvases stop somewhere</h2>
+<p>If you've tried a few canvas apps, you've probably hit one of these:</p>
+<ul>
+<li><strong>A hard zoom limit.</strong> You pinch and nothing happens. Often around a few thousand percent.</li>
+<li><strong>Ink that gets wobbly.</strong> Lines that were smooth turn jagged or shaky once you're deep enough.</li>
+<li><strong>Strokes that land in the wrong spot.</strong> The ink appears slightly away from your pen tip.</li>
+<li><strong>Slowdowns on big canvases.</strong> Panning gets choppy once you've filled a lot of space.</li>
+</ul>
+<p>None of this is because other developers did a bad job. A zoom limit is a sensible design choice. Phones and tablets have limits on how precisely they can describe a position and how much they can draw each frame, and for most drawing and note apps a fixed range is plenty. Capping it keeps everything fast and reliable.</p>
+<p>The trouble is that &quot;plenty&quot; stops being plenty the moment you use zoom to nest ideas inside each other. Each level of nesting multiplies how far in you are. A few levels of a mindmap and you're far past where most apps were designed to go.</p>
+<h2 id="why-android-makes-it-harder">Why Android makes it harder</h2>
+<p>Android runs on thousands of different devices. A flagship Galaxy Tab and a three-year-old budget phone both have to feel smooth, with very different amounts of power and memory. Pen input also has to feel instant. If ink lags behind the S Pen even a little, it feels wrong straight away.</p>
+<p>So the real challenge isn't just &quot;zoom forever&quot;. It's zoom forever, keep the ink exactly under the pen at every level, stay smooth while you pan across a huge canvas, and do it on a mid-range tablet without draining the battery. Getting each one alone isn't too bad. Getting all of them at once is where most of my eight months went.</p>
+<h2 id="the-trade-offs-i-chose">The trade-offs I chose</h2>
+<p>Without getting into how it works under the hood, these were the decisions that shaped the app:</p>
+<ul>
+<li><strong>Depth over decoration.</strong> I spent my time on zoom, ink and speed before adding lots of brush types or templates. Those can come later. Zoom couldn't be bolted on later.</li>
+<li><strong>Your pen size shouldn't depend on where you are.</strong> When you zoom into a tiny corner of a mindmap, the pen writes at a normal size for that level. You never have to keep changing the stroke width as you go deeper. I call this adaptive thickness.</li>
+<li><strong>Ink should feel the same at every level.</strong> The pen should respond the same way whether you're at the top of your map or ten levels deep. If writing feels different down there, you stop trusting it.</li>
+<li><strong>Zooming out has to stay readable.</strong> If you write a whole page inside one word, zooming back out shouldn't turn into a grey smudge. The overview should still look like your overview.</li>
+<li><strong>Everything stays on your device.</strong> Canvases work offline and stay on your tablet or phone.</li>
+</ul>
+<h2 id="who-its-for">Who it's for</h2>
+<p>I'm a final-year engineering student, and the subjects where this helps most are the content-heavy ones: medicine, law, the sciences, engineering. Places where there are layers of detail under every idea. It's built for engineers like me too, because design notes and derivations have the same layered shape.</p>
+<p>A few ways I use it:</p>
+<ul>
+<li><strong>Top-down mindmaps.</strong> I keep the big picture visible and zoom in only when I need the detail. It's easier to see how ideas connect when the detail isn't crowding the page.</li>
+<li><strong>PDFs on the canvas.</strong> I drop lecture slides or a paper onto the canvas, drag clips out of it and place them where they fit in my map. Each clip links back to its exact spot in the PDF, so I can jump back when I need the context.</li>
+<li><strong>Going back over things.</strong> Zooming out to the top level and trying to remember what's inside each branch before zooming in is a surprisingly good way to test yourself.</li>
+</ul>
+<h2 id="try-the-zoom-test-yourself">Try the zoom test yourself</h2>
+<p>You don't have to take my word for any of this. Open any canvas app, write a short word, zoom into one letter as far as you can and write another word there. Repeat a few times, then check whether the app let you keep going and whether the ink still looks clean. My last post has a fuller version of <a href="/blog/infinite-canvas-apps-android">the two-minute test</a>.</p>
+<h2 id="where-viterbi-ink-is-now">Where Viterbi Ink is now</h2>
+<p>Viterbi Ink is free, in early access, has no ads and will stay ad-free. It's built for the S Pen and Samsung Galaxy tablets, with document support like Samsung Notes, and it works on Android phones too.</p>
+<p>I believe it's the only Android app with true infinite zoom at the moment, but if you know another, tell me and I'll add it to the comparison. I'm one person building this, so feedback really does shape what comes next. You can reach me at contact@viterbi-ink.app.</p>
+<p><a href="https://play.google.com/store/apps/details?id=com.viterbi&amp;referrer=utm_source%3Dblog%26utm_medium%3Dseo%26utm_campaign%3Dtrue-infinite-zoom">Get Viterbi Ink on Google Play</a></p>
+      </div>
+      <div class="post-column post-end">
+        <section class="questions" aria-labelledby="faq">
+          <h2 id="faq">Common questions</h2>
+          <details><summary>What is true infinite zoom?</summary><p>It means you can keep zooming into any part of your canvas and keep writing at a comfortable size, with no point where the app stops you or your ink starts to break up.</p></details>
+          <details><summary>Is there an Endless Paper app for Android?</summary><p>Not that I know of. Endless Paper is an iPad app. I built Viterbi Ink because I wanted that kind of zoom on Android.</p></details>
+          <details><summary>Is Viterbi Ink free?</summary><p>Yes. It's free, has no ads and will stay ad-free. It's in early access on Google Play.</p></details>
+        </section>
+        <aside class="post-cta" aria-labelledby="try">
+          <h2 id="try">Try Viterbi Ink</h2>
+          <p>Free on Google Play for Android phones and tablets, with no ads. It works offline and is in early access.</p>
+          <a class="install" href="https://play.google.com/store/apps/details?id=com.viterbi&amp;referrer=utm_source%3Dblog%26utm_medium%3Dseo%26utm_campaign%3Dtrue-infinite-zoom"><img src="/media/google-play.svg" width="21" height="23" alt="">Get it on Google Play</a>
+        </aside>
+        <nav class="guide-index" aria-labelledby="related">
+          <h2 id="related">Related guides</h2>
+          <ul>
+            <li><a href="/infinite-zoom">Infinite zoom <span aria-hidden="true">→</span></a></li>
+            <li><a href="/endless-paper-android-alternative">Endless Paper alternative <span aria-hidden="true">→</span></a></li>
+          </ul>
+        </nav>
+      </div>
+    </article>
+  </main>
+  <footer class="footer wrap" id="creator">
+    <a class="brand" href="/"><img src="/media/app-icon.webp" width="27" height="27" alt="">Viterbi</a>
+    <a href="https://aeliasz.com/projects/viterbi/">Aaron Elias Zachariah</a>
+    <a href="https://aeliasz.com/audens-labs/#support">Support Viterbi Ink</a>
+    <a href="/blog/">Blog</a>
+    <a href="/ink-lab">Ink demo</a>
+    <a href="mailto:contact@viterbi-ink.app">Contact</a>
+    <a href="/privacy">Privacy policy</a>
+  </footer>
+</body>
+</html>
