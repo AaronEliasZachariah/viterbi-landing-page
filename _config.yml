@@ -1,4 +1,4 @@
-# GitHub Pages (Jekyll) must not render the blog sources; the real blog is https://viterbi-ink.app/blog/
+# GitHub Pages (Jekyll) must not render the blog sources or scripts. The real blog is https://viterbi-ink.app/blog/
 exclude:
   - blog
   - scripts
