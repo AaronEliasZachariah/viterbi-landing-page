@@ -1,5 +1,5 @@
 // Preserve the original Search Console owner across the domain move.
-const file = 'googlec016399bb48bd707.html';
+const files = new Set(['googlec016399bb48bd707.html', 'googlef316c0c8b3d0466c.html']);
 const canonical = 'viterbi-ink.app';
 const previous = 'viterbi.aeliasz.com';
 const aliases = new Set([previous, 'viterbi.eliascorp.org', 'www.' + canonical]);
@@ -8,9 +8,9 @@ export default {
   fetch(request, env) {
     const url = new URL(request.url);
     if ((url.hostname === previous || url.hostname === canonical) &&
-        url.protocol === 'https:' && url.pathname === '/' + file &&
+        url.protocol === 'https:' && files.has(url.pathname.slice(1)) &&
         (request.method === 'GET' || request.method === 'HEAD')) {
-      return new Response(request.method === 'HEAD' ? null : 'google-site-verification: ' + file, {
+      return new Response(request.method === 'HEAD' ? null : 'google-site-verification: ' + url.pathname.slice(1), {
         headers: {
           'Content-Type': 'text/html; charset=utf-8',
           'Cache-Control': 'no-store',
