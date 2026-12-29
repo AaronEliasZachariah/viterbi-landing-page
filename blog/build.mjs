@@ -123,10 +123,12 @@ function content(post) {
   const lead = `<figure>${picture(post.image, post.image_alt, fail, 'fetchpriority="high"')}</figure>\n`;
   const related = (post.related || ['/infinite-canvas-android', '/infinite-zoom']).map(path => {
     const guide = guides.find(g => '/' + g.slug === path);
-    if (!guide) fail(`"related" can only list guides, such as /infinite-zoom: ${path}`);
-    return guide;
+    if (guide) return guide;
+    const article = posts.find(p => '/blog/' + p.slug === path && p !== post);
+    if (!article) fail(`"related" must point to a guide or another blog post: ${path}`);
+    return {slug: 'blog/' + article.slug, label: article.title};
   });
-  if (related.length < 2 || related.length > 3) fail('"related" needs 2 or 3 guides');
+  if (related.length < 2 || related.length > 3) fail('"related" needs 2 or 3 links');
   return {
     // The opening answers the question, so the main image waits until just before the first heading.
     body: render(post.body, options).replace(/(?=<h2 )|$/, () => lead),
@@ -194,7 +196,7 @@ ${body}
           ${install(post.slug)}
         </aside>
         <nav class="guide-index" aria-labelledby="related">
-          <h2 id="related">Related guides</h2>
+          <h2 id="related">${related.some(g => g.slug.startsWith('blog/')) ? 'Related reading' : 'Related guides'}</h2>
           <ul>
 ${related.map(g => `            <li><a href="/${g.slug}">${escape(g.label)} <span aria-hidden="true">→</span></a></li>`).join('\n')}
           </ul>
