@@ -18,8 +18,8 @@ faq:
     a: Epiphanie hasn't announced an Android version that I know of. Check the [Endless Paper website](https://endlesspaper.app/) for news.
   - q: Can I move my Endless Paper canvases to Android?
     a: You can export a section as a PDF or image and write over it in Viterbi Ink. The original strokes and bookmarks stay in the Endless Paper file.
-  - q: Does Viterbi Ink have ads?
-    a: No. It's in early access on Google Play, and it will stay ad free.
+  - q: Is Viterbi Ink free?
+    a: Yes, it's free to install on Google Play and in early access. It has no ads and will stay ad free.
   - q: Does Viterbi Ink work on phones?
     a: Yes, it works on Android phones too. It's optimised for the S Pen and Samsung Galaxy tablets.
 ---
@@ -45,7 +45,7 @@ If you'd like to try that kind of drawing on Android, I've written a short guide
 | App | Runs on | Canvas and zoom | PDFs | Price |
 |---|---|---|---|---|
 | [Endless Paper](https://endlesspaper.app/) | iPad with iPadOS 16 or later | Truly infinite canvas. Vector drawings stay crisp at any zoom | Drop PDFs onto the canvas and export PDFs | Free with in-app purchases. Some advanced features need a subscription |
-| [Viterbi Ink](https://play.google.com/store/apps/details?id=com.viterbi&referrer=utm_source%3Dblog%26utm_medium%3Dseo%26utm_campaign%3Dendless-paper-android) | Android phones and tablets | True infinite canvas and true infinite zoom. Stroke thickness adapts as you zoom | Put PDFs on the canvas, drag out linked clips and export PDFs | Early access. No ads |
+| [Viterbi Ink](https://play.google.com/store/apps/details?id=com.viterbi&referrer=utm_source%3Dblog%26utm_medium%3Dseo%26utm_campaign%3Dendless-paper-android) | Android phones and tablets | True infinite canvas and true infinite zoom. Stroke thickness adapts as you zoom | Put PDFs on the canvas, drag out linked clips and export PDFs | Free to install, in early access. No ads |
 
 Both apps have bookmarks. If you've spent a while getting the reflection in that eye just right, you'll appreciate being able to jump straight back to it.
 
