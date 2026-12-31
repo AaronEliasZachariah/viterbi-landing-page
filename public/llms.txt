@@ -27,6 +27,7 @@
 ## Blog
 
 - [Viterbi Ink blog: infinite canvas notes on Android](https://viterbi-ink.app/blog/): every post, newest first.
+- [Is Ahmni on Android? How to get an Ahmni-style infinite canvas on a Galaxy Tab](https://viterbi-ink.app/blog/ahmni-android): Ahmni is iPad only. Here's what to look for in an Android replacement, how to set up mindmaps and PDFs on a Galaxy Tab, and what you can't copy across.
 - [Is there an Endless Paper app for Android? What to use instead](https://viterbi-ink.app/blog/endless-paper-android): Endless Paper is iPad only. Here's how to check the developer on Google Play, test zoom in an Android app and bring your drawings across as PDFs or images.
 - [Infinite canvas note apps on Android in 2027: what "true infinite zoom" means and which apps have it](https://viterbi-ink.app/blog/infinite-canvas-apps-android): Which Android note apps have an infinite canvas, what "true infinite zoom" means, and a two-minute test that shows how deep any app goes.
 - [Why true infinite zoom is so hard on Android (and why I spent eight months on it)](https://viterbi-ink.app/blog/true-infinite-zoom): What true infinite zoom actually means for your notes, why most canvases stop somewhere, and the story of building Viterbi Ink as a solo developer.
