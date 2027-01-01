@@ -6,7 +6,71 @@
     <atom:link href="https://viterbi-ink.app/blog/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Notes from the developer of Viterbi Ink on infinite canvas apps, infinite zoom and handwritten study notes on Android phones and tablets.</description>
     <language>en-au</language>
-    <lastBuildDate>Thu, 31 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 00:00:00 GMT</lastBuildDate>
+    <item>
+      <title>The best note-taking setup for medical students on an Android tablet</title>
+      <link>https://viterbi-ink.app/blog/note-taking-medical-students-android</link>
+      <guid isPermaLink="true">https://viterbi-ink.app/blog/note-taking-medical-students-android</guid>
+      <pubDate>Fri, 01 Jan 2027 00:00:00 GMT</pubDate>
+      <dc:creator>Aaron Elias Zachariah</dc:creator>
+      <description>A practical setup for anatomy, pathology and pharmacology on a Galaxy Tab: a canvas for slides and diagrams, a flashcard app for recall, and a weekly routine.</description>
+      <content:encoded><![CDATA[<p>A practical setup is two or three tools that each do one job. Use a handwriting and PDF app for lecture slides and diagrams (Samsung Notes, Goodnotes for Android or Viterbi Ink), and a flashcard app (RemNote or Anki) for recall, on a Galaxy Tab with an S Pen.</p>
+<p>I make Viterbi Ink, so I'm biased. I'm Aaron, a software engineering student, and I spent about eight months building it. I'm not a medical student, so I won't tell you how to study medicine. This is a tool setup for dense, content-heavy subjects like anatomy, pathology and pharmacology, and most of it works with any of the apps below.</p>
+<figure><img src="https://viterbi-ink.app/media/features/diagrams-1600.webp" width="1600" height="800" alt="A detailed diagram drawn in Viterbi Ink, zoomed in so the labels and linework stay sharp." fetchpriority="high"></figure>
+<h2 id="why-most-lists-dont-fit-an-android-tablet">Why most lists don't fit an Android tablet</h2>
+<p>Search for the best note-taking apps for medical students and most of the results start with an iPad. Many of the apps they praise are on Android too now, but the advice on how to organise a whole subject is rarely about the Android side. So here's how I'd set up a Galaxy Tab.</p>
+<h2 id="the-three-jobs-to-cover">The three jobs to cover</h2>
+<p><strong>1. Lectures and slides.</strong> You need to write on top of PDFs and keep the slides beside your own notes. Samsung Notes is included on Samsung tablets and handles handwriting and PDF annotation. Goodnotes has an Android version on Google Play and the Galaxy Store, with notebooks, handwriting search, handwriting to text, audio recording and templates. Notability by Ginger Labs lists Android and pairs handwriting with audio recording. Microsoft OneNote is free and on Android too.</p>
+<p><strong>2. Big diagrams and whole-system maps.</strong> A system like the cardiovascular system has a lot of layers: the overview, each structure, and the fine labels inside each one. A notebook with pages is fine for slides. For the map, I prefer one canvas you can zoom into, so the overview and the detail live in the same place.</p>
+<p><strong>3. Recall.</strong> Notes don't test you. RemNote combines notes with spaced-repetition flashcards and has a free plan and an Android app. Anki is a dedicated spaced-repetition flashcard app. Pick one and keep your cards there.</p>
+<h2 id="a-fair-comparison">A fair comparison</h2>
+<div class="table-scroll" role="region" aria-label="Table: A fair comparison" tabindex="0">
+<table>
+<thead><tr><th scope="col">App</th><th scope="col">Good for</th><th scope="col">Handwriting and PDFs</th><th scope="col">Cost</th></tr></thead>
+<tbody>
+<tr><td><a href="https://www.samsung.com/us/apps/samsung-notes/">Samsung Notes</a></td><td>Everyday lecture notes on a Galaxy Tab</td><td>Handwriting and PDF annotation</td><td>Included on Samsung tablets</td></tr>
+<tr><td><a href="https://www.goodnotes.com/android">Goodnotes for Android</a></td><td>Notebook-style handwriting, audio and templates</td><td>Handwriting, handwriting search, PDFs</td><td>Check the current pricing on its listing</td></tr>
+<tr><td><a href="https://www.onenote.com/">Microsoft OneNote</a></td><td>Typed and handwritten notes in one notebook</td><td>Ink and pasted pages</td><td>Free</td></tr>
+<tr><td><a href="https://play.google.com/store/apps/details?id=com.viterbi&amp;referrer=utm_source%3Dblog%26utm_medium%3Dseo%26utm_campaign%3Dnote-taking-medical-students-android">Viterbi Ink</a></td><td>One zoomable map per subject, with PDFs beside it</td><td>True infinite canvas and infinite zoom, side-by-side PDFs, clips that link back</td><td>Free to install, early access, no ads</td></tr>
+</tbody>
+</table>
+</div>
+<p>They aren't exclusive. You can take slide notes in one app and keep your big maps in another.</p>
+<figure><img src="https://viterbi-ink.app/media/features/zoom-1600.webp" width="1600" height="800" alt="A mindmap zoomed deep into one node in Viterbi Ink." loading="lazy"><figcaption>Zoomed in on one node. The stroke thickness adapts as you zoom.</figcaption></figure>
+<h2 id="how-id-use-a-canvas-for-one-whole-subject">How I'd use a canvas for one whole subject</h2>
+<ol>
+<li>Make one canvas per subject or system. Put its name in the middle.</li>
+<li>Write the main topics around it in three or four words each.</li>
+<li>Zoom into a topic to add the next layer: structures, then functions, then the details you keep forgetting.</li>
+<li>Bookmark the parts you revise most, so you can jump between them.</li>
+<li>Keep the lecture PDF open beside the canvas. Drag out the one figure or table you need and place it next to the idea it supports.</li>
+</ol>
+<p>In Viterbi Ink, a clip you drag out of a PDF links back to the exact spot it came from. That helps when you need to check the lines around a figure. Side-by-side documents work like Samsung Notes, and the app is optimised for the S Pen and Samsung Galaxy tablets. It also runs on Android phones.</p>
+<p>One thing I care about is pen thickness. In Viterbi Ink the stroke thickness adapts as you zoom, so you don't swap pens each time you go from the overview to a tiny label. Whichever app you choose, test that before you commit.</p>
+<figure><img src="https://viterbi-ink.app/media/features/pdf-dock-1600.webp" width="1600" height="1000" alt="A PDF open beside handwritten notes in Viterbi Ink." loading="lazy"><figcaption>Lecture PDF on one side, notes on the other.</figcaption></figure>
+<h2 id="a-weekly-routine-you-can-copy">A weekly routine you can copy</h2>
+<ol>
+<li><strong>Lectures:</strong> annotate the slides in your handwriting app. Write questions in the margin when you're unsure.</li>
+<li><strong>Same day or next day:</strong> pull the key figures and facts onto your map for that system.</li>
+<li><strong>Weekend:</strong> redraw the system from memory on a blank area, then compare it with your notes. The gaps show you what to revise.</li>
+<li><strong>Cards:</strong> turn the gaps into flashcards in RemNote or Anki and review them on a schedule.</li>
+</ol>
+<p>It's also worth having the setup work offline, because wards and libraries don't always have good Wi-Fi. Viterbi Ink works offline and your canvases stay on your device. For more on PDFs, see my <a href="https://viterbi-ink.app/pdf-annotation">guide to annotating PDFs on Android</a>.</p>
+<h2 id="a-ten-minute-test-before-the-semester">A ten-minute test before the semester</h2>
+<p>Load one real lecture PDF and one crowded diagram into the app. Write small labels, zoom in and out, and check that the ink lands under the pen and stays readable. Then open a blank page and make a map of a topic you know well. If it feels slow or cramped, try another app. My <a href="https://viterbi-ink.app/blog/infinite-canvas-apps-android">infinite canvas test</a> covers zoom depth in detail, and I've written about <a href="https://viterbi-ink.app/blog/true-infinite-zoom">why deep zoom is hard</a> if you're curious.</p>
+<p>Whatever you pick, keep patient information out of your notes.</p>
+<h2>Common questions</h2>
+<h3>What is the best note-taking app for medical students on Android?</h3>
+<p>There isn't one app that does everything. I'd use a handwriting and PDF app for lectures and diagrams, such as Samsung Notes, Goodnotes for Android or Viterbi Ink, and a flashcard app such as RemNote or Anki for recall.</p>
+<h3>Which Android tablet should I get?</h3>
+<p>A Galaxy Tab with an S Pen is a sensible pick, because the pen is included or supported and Samsung Notes comes with it. Try the pen in a shop first if you can.</p>
+<h3>Can I record lectures on my tablet?</h3>
+<p>Some apps, including Goodnotes and Notability, list audio recording. Check your university's rules before you record, and never record or write anything that identifies a patient.</p>
+<h3>Is Viterbi Ink free?</h3>
+<p>It's free to install, it's in early access and it has no ads. I make it, so I'm biased, and I'd suggest trying it on your most crowded diagram.</p>
+<h3>Does Viterbi Ink work offline?</h3>
+<p>Yes. It works offline and your canvases stay on your device.</p>]]></content:encoded>
+    </item>
     <item>
       <title>Is Ahmni on Android? How to get an Ahmni-style infinite canvas on a Galaxy Tab</title>
       <link>https://viterbi-ink.app/blog/ahmni-android</link>
